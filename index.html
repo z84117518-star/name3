@@ -1,0 +1,4108 @@
+<!DOCTYPE html>
+<html lang="uz-Latn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINOXON — Kino va seriallar dunyosi</title>
+  <meta name="description" content="KINOXON — Filmlar, seriallar va animatsiyalar olami. O'zbek tilida interfeys, 102 ta noyob kontent, qidiruv, filtrlar, sevimlilar ro'yxati va video pleyer." />
+  <meta property="og:title" content="KINOXON — Kino va seriallar dunyosi" />
+  <meta property="og:description" content="Eng sara filmlar, seriallar va animatsiyalarni KINOXON platformasida kashf eting." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       KINOXON STREAMING PLATFORM — STYLESHEET (style.css equivalent)
+       Palette: #080808 (bg), #141414 (secondary), #1F1F1F (card), #E50914 (accent)
+       ========================================================================== */
+    :root {
+      --bg-main: #080808;
+      --bg-secondary: #141414;
+      --bg-elevated: #191919;
+      --bg-card: #1F1F1F;
+      --bg-card-hover: #262626;
+      --text-primary: #FFFFFF;
+      --text-secondary: #B3B3B3;
+      --text-muted: #808080;
+      --accent: #E50914;
+      --accent-hover: #F40612;
+      --accent-soft: rgba(229, 9, 20, 0.16);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --glass: rgba(12, 12, 12, 0.82);
+      --glass-heavy: rgba(8, 8, 8, 0.94);
+      --success: #2ECC71;
+      --warning: #F5B041;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --radius-pill: 999px;
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.65);
+      --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.88);
+      --header-height: 72px;
+      --container-px: clamp(16px, 4vw, 64px);
+      --transition-fast: 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-hero: 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-main);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2C2C;
+      border-radius: var(--radius-pill);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #444444;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--container-px);
+      background: linear-gradient(180deg, rgba(8, 8, 8, 0.92) 0%, rgba(8, 8, 8, 0.62) 65%, rgba(8, 8, 8, 0) 100%);
+      transition: background-color var(--transition-smooth), border-color var(--transition-smooth), backdrop-filter var(--transition-smooth);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      background: var(--glass-heavy);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--border-subtle);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.4vw, 36px);
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #E50914 0%, #9E040C 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(229, 9, 20, 0.42);
+      transition: transform var(--transition-fast);
+    }
+
+    .brand-logo:hover .brand-mark {
+      transform: scale(1.06);
+    }
+
+    .brand-wordmark {
+      font-weight: 900;
+      font-size: clamp(1.1rem, 1.5vw, 1.38rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-wordmark span {
+      color: var(--accent);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.3vw, 22px);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 8px 2px;
+      white-space: nowrap;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(229, 9, 20, 0.8);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid transparent;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--border-subtle);
+      transform: translateY(-1px);
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* Profile Pill & Dropdown */
+    .profile-wrap {
+      position: relative;
+    }
+
+    .profile-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .profile-trigger:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--border-strong);
+    }
+
+    .avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      background: linear-gradient(135deg, #E50914, #FF5A36);
+      flex-shrink: 0;
+    }
+
+    .profile-name-short {
+      font-size: 0.84rem;
+      font-weight: 600;
+      max-width: 96px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(310px, calc(100vw - 24px));
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      padding: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(0.98);
+      transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+      z-index: 1050;
+    }
+
+    .dropdown-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .dropdown-header {
+      padding: 8px 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 6px;
+    }
+
+    .dropdown-demo-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--warning);
+      background: rgba(245, 176, 65, 0.14);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    .profile-switcher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .profile-mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .profile-mini-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+    }
+
+    .profile-mini-item.active {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .lang-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 10px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: 6px 0;
+    }
+
+    .lang-pill {
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .lang-pill:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .lang-pill.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .dropdown-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .dropdown-item .count-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    /* Mobile Hamburger & Drawer */
+    .hamburger-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 980;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(300px, 84vw);
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-subtle);
+      z-index: 990;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(-100%);
+      transition: transform var(--transition-smooth);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .mobile-nav-link.active,
+    .mobile-nav-link:hover {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       CINEMATIC HERO BANNER SLIDER
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: min(86vh, 780px);
+      display: flex;
+      align-items: flex-end;
+      padding: calc(var(--header-height) + 32px) var(--container-px) clamp(56px, 8vh, 96px);
+      overflow: hidden;
+      background: var(--bg-main);
+    }
+
+    .hero-backdrop-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-backdrop-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transform: scale(1.03);
+      transition: opacity var(--transition-hero), transform 8s ease-out;
+    }
+
+    .hero-backdrop-img.fade-out {
+      opacity: 0.25;
+      transform: scale(1.08);
+    }
+
+    .hero-vignette-left {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(8, 8, 8, 0.95) 0%, rgba(8, 8, 8, 0.72) 45%, rgba(8, 8, 8, 0.2) 100%);
+    }
+
+    .hero-vignette-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(8, 8, 8, 0.35) 0%, rgba(8, 8, 8, 0.08) 45%, rgba(8, 8, 8, 0.85) 82%, var(--bg-main) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      animation: heroFadeUp 0.6s var(--transition-smooth);
+    }
+
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+    }
+
+    .pill-badge.accent {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .pill-badge.rating {
+      color: #FFD166;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.8vw, 3.85rem);
+      font-weight: 900;
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-original-sub {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      font-size: 0.88rem;
+      color: #E0E0E0;
+      margin-bottom: 16px;
+    }
+
+    .meta-sep {
+      color: var(--text-muted);
+    }
+
+    .hero-description {
+      font-size: clamp(0.92rem, 1.25vw, 1.06rem);
+      color: #D4D4D4;
+      line-height: 1.62;
+      margin-bottom: 24px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.38);
+      transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(229, 9, 20, 0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary.saved {
+      background: rgba(46, 204, 113, 0.18);
+      border-color: rgba(46, 204, 113, 0.45);
+      color: #8CF0B5;
+    }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(15, 15, 15, 0.65);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .hero-arrow:hover {
+      background: rgba(229, 9, 20, 0.88);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .hero-arrow.prev {
+      left: max(12px, 1.5vw);
+    }
+
+    .hero-arrow.next {
+      right: max(12px, 1.5vw);
+    }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 22px;
+      right: var(--container-px);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.35);
+      transition: width var(--transition-smooth), background-color var(--transition-fast);
+    }
+
+    .hero-dot.active {
+      width: 26px;
+      background: var(--accent);
+    }
+
+    /* ==========================================================================
+       FILTER & SORT BAR + DYNAMIC RESULTS SECTION
+       ========================================================================== */
+    .main-content {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 64px;
+    }
+
+    .filter-section {
+      margin: 0 var(--container-px) 36px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .filter-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-heading-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .catalog-counter-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: #FF6B72;
+      border: 1px solid rgba(229, 9, 20, 0.35);
+    }
+
+    .filter-controls-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost-sm {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-ghost-sm:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+
+    .filter-select:hover,
+    .filter-select:focus {
+      border-color: var(--accent);
+    }
+
+    .filtered-results-panel {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .filtered-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    /* ==========================================================================
+       CAROUSELS & MOVIE CARDS
+       ========================================================================== */
+    .carousel-section {
+      margin-bottom: 38px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .carousel-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--container-px);
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.12rem, 1.7vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .section-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carousel-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .carousel-nav-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      padding: 8px var(--container-px) 16px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Movie Card */
+    .movie-card {
+      position: relative;
+      flex: 0 0 clamp(154px, 16.5vw, 215px);
+      scroll-snap-align: start;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-fast), z-index 0s;
+      cursor: pointer;
+    }
+
+    .filtered-grid .movie-card {
+      flex: none;
+      width: 100%;
+    }
+
+    .movie-card:hover,
+    .movie-card:focus-within {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: var(--shadow-card);
+      border-color: rgba(255, 255, 255, 0.28);
+      z-index: 25;
+    }
+
+    .poster-box {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: #181818;
+      overflow: hidden;
+    }
+
+    .poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .movie-card:hover .poster-img {
+      transform: scale(1.08);
+    }
+
+    .card-type-chip {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(8, 8, 8, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .card-rating-chip {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(8, 8, 8, 0.82);
+      color: #FFD166;
+      border: 1px solid rgba(255, 209, 102, 0.25);
+    }
+
+    .card-hover-panel {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 8, 8, 0.15) 0%, rgba(8, 8, 8, 0.75) 52%, rgba(8, 8, 8, 0.96) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 11px;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .movie-card:hover .card-hover-panel,
+    .movie-card:focus-within .card-hover-panel {
+      opacity: 1;
+    }
+
+    .card-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .card-action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.8rem;
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .card-action-btn.play {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .card-action-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .card-action-btn.saved {
+      background: #2ECC71;
+      border-color: #2ECC71;
+      color: #080808;
+    }
+
+    .card-hover-sub {
+      font-size: 0.72rem;
+      color: #D0D0D0;
+      line-height: 1.35;
+    }
+
+    .card-body {
+      padding: 10px 11px 12px;
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .card-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .card-genre-truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Continue Watching Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    .cw-remove-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+    }
+
+    .cw-remove-btn:hover {
+      color: #fff;
+      background: rgba(229, 9, 20, 0.25);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       MY LIST, PROFILES & SUBSCRIPTION PLANS SECTIONS
+       ========================================================================== */
+    .feature-band {
+      margin: 44px var(--container-px);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: clamp(20px, 3.5vw, 36px);
+    }
+
+    .band-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .band-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .profile-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .profile-card.active-profile {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .plan-card.popular {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(229, 9, 20, 0.11) 0%, var(--bg-card) 55%);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .plan-price {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin: 8px 0 4px;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-features li::before {
+      content: '✓ ';
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       MODALS, SEARCH OVERLAY, NOTIFICATIONS & VIDEO PLAYER
+       ========================================================================== */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(10px);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .overlay-backdrop.open {
+      display: flex;
+      animation: fadeInOverlay 0.24s ease;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Full-Screen Search Overlay */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 8, 0.96);
+      backdrop-filter: blur(18px);
+      z-index: 1150;
+      display: none;
+      flex-direction: column;
+      padding: 24px var(--container-px) 48px;
+      overflow-y: auto;
+    }
+
+    .search-overlay.open {
+      display: flex;
+      animation: fadeInOverlay 0.22s ease;
+    }
+
+    .search-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto 20px;
+    }
+
+    .search-input-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+    }
+
+    .search-input-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      font-size: clamp(0.96rem, 1.4vw, 1.15rem);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-meta-area {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto 24px;
+    }
+
+    .recent-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .recent-chip {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .recent-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    /* Details Modal */
+    .details-modal {
+      position: relative;
+      width: min(960px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-modal);
+    }
+
+    .details-hero {
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    .details-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .details-hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.25) 0%, rgba(20, 20, 20, 0.88) 75%, var(--bg-secondary) 100%);
+    }
+
+    .modal-close-btn {
+      position: sticky;
+      top: 14px;
+      float: right;
+      margin: 14px 14px -48px 0;
+      z-index: 20;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(12, 12, 12, 0.82);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .details-body {
+      padding: 8px 28px 28px;
+    }
+
+    .details-top-flex {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 22px;
+      margin-bottom: 20px;
+    }
+
+    .details-poster {
+      width: 165px;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .details-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 18px 0;
+      font-size: 0.85rem;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      display: block;
+    }
+
+    .info-value {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Series Seasons & Episodes */
+    .series-box {
+      margin-top: 22px;
+      padding: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .episode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .episode-row {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .episode-row:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border-subtle);
+    }
+
+    .episode-thumb {
+      width: 120px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+
+    /* HTML5 Video Player Modal */
+    .player-modal {
+      width: min(1040px, 100%);
+      background: #050505;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-modal);
+    }
+
+    .player-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .player-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .player-subtitle-overlay {
+      position: absolute;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%);
+      max-width: 82%;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.78);
+      color: #FFF;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .player-controls-bar {
+      padding: 12px 16px 16px;
+      background: #111111;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .player-seek-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .player-seek-slider {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .player-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .player-left-controls,
+    .player-right-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .player-ctrl-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color var(--transition-fast);
+    }
+
+    .player-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .player-ctrl-btn.active {
+      background: var(--accent);
+    }
+
+    .player-time-text {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Notifications Drawer/Modal */
+    .small-modal-card {
+      width: min(520px, 100%);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-modal);
+    }
+
+    .notif-item {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .notif-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast-msg {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      font-size: 0.86rem;
+      font-weight: 500;
+      animation: toastSlideIn 0.28s ease;
+    }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 48px var(--container-px) 32px;
+      margin-top: 48px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .footer-col-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-link-btn {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-link-btn:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (360px -> 1920px)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .main-nav {
+        display: none;
+      }
+      .hamburger-btn {
+        display: inline-flex;
+      }
+      .profile-name-short {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-section {
+        min-height: 76vh;
+        padding-bottom: 52px;
+      }
+      .hero-arrow {
+        display: none;
+      }
+      .details-top-flex {
+        grid-template-columns: 1fr;
+      }
+      .details-poster {
+        width: 132px;
+      }
+      .episode-row {
+        grid-template-columns: 1fr;
+      }
+      .episode-thumb {
+        width: 100%;
+      }
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Drawer Backdrop & Menu -->
+  <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobil navigatsiya menyusi">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div class="brand-logo">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 4.5L19 12L7 19.5V4.5Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">KINO<span>XON</span></span>
+      </div>
+      <button id="closeMobileDrawerBtn" class="icon-btn" aria-label="Menyuni yopish">✕</button>
+    </div>
+    <nav id="mobileNavLinks" style="display:flex;flex-direction:column;gap:6px;"></nav>
+  </aside>
+
+  <!-- Sticky Header -->
+  <header id="siteHeader" class="site-header">
+    <div class="header-left">
+      <button id="hamburgerBtn" class="hamburger-btn" aria-label="Mobil menyuni ochish">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="#top" id="brandLogoLink" class="brand-logo" aria-label="KINOXON bosh sahifa">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 4.5L19 12L7 19.5V4.5Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">KINO<span>XON</span></span>
+      </a>
+
+      <nav id="desktopNav" class="main-nav" aria-label="Asosiy navigatsiya"></nav>
+    </div>
+
+    <div class="header-right">
+      <button id="openSearchBtn" class="icon-btn" aria-label="Qidiruv" title="Qidiruv">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <button id="openNotifBtn" class="icon-btn" aria-label="Bildirishnomalar" title="Bildirishnomalar">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span id="notifBadge" class="badge-dot">4</span>
+      </button>
+
+      <div class="profile-wrap">
+        <button id="profileTriggerBtn" class="profile-trigger" aria-expanded="false" aria-haspopup="true" aria-label="Profil menyusi">
+          <span id="headerAvatar" class="avatar-circle">A</span>
+          <span id="headerProfileName" class="profile-name-short">Azizbek</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="profileDropdown" class="dropdown-menu" role="menu">
+          <div class="dropdown-header">
+            <span id="demoProfileBadge" class="dropdown-demo-tag">Frontend Demo Profil</span>
+            <div style="font-weight:700;font-size:0.95rem;" id="dropdownActiveName">Azizbek</div>
+            <div style="font-size:0.76rem;color:var(--text-secondary);" id="dropdownActivePlan">Reja: Premium (Demo)</div>
+            <div id="dropdownProfileList" class="profile-switcher-list"></div>
+          </div>
+
+          <div class="lang-row" role="group" aria-label="Tilni tanlash">
+            <button type="button" class="lang-pill active" data-lang="uz">O'zbek</button>
+            <button type="button" class="lang-pill" data-lang="ru">Русский</button>
+            <button type="button" class="lang-pill" data-lang="en">English</button>
+          </div>
+
+          <button type="button" class="dropdown-item" id="ddEditProfileBtn">
+            <span data-i18n="editProfile">Profilni tahrirlash</span>
+            <span>✎</span>
+          </button>
+          <button type="button" class="dropdown-item" id="ddMyListBtn">
+            <span data-i18n="myList">Mening ro'yxatim</span>
+            <span id="ddFavCount" class="count-pill">0</span>
+          </button>
+          <button type="button" class="dropdown-item" id="ddHistoryBtn">
+            <span data-i18n="watchHistory">Ko'rish tarixi</span>
+            <span id="ddHistoryCount" class="count-pill">0</span>
+          </button>
+          <button type="button" class="dropdown-item" id="ddPlansBtn">
+            <span data-i18n="subscriptionPlans">Obuna rejalari</span>
+            <span>★</span>
+          </button>
+          <button type="button" class="dropdown-item" id="ddLogoutBtn">
+            <span data-i18n="demoLogout">Chiqish (Demo)</span>
+            <span>↪</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Streaming Platform Content -->
+  <main id="top" class="main-content">
+    <!-- Cinematic Hero Slider -->
+    <section id="heroSection" class="hero-section" aria-label="Tavsiya etilgan film va seriallar">
+      <div class="hero-backdrop-layer">
+        <img id="heroBackdropImg" class="hero-backdrop-img" src="" alt="" />
+      </div>
+      <div class="hero-vignette-left"></div>
+      <div class="hero-vignette-bottom"></div>
+
+      <button id="heroPrevBtn" class="hero-arrow prev" aria-label="Oldingi film">❮</button>
+      <button id="heroNextBtn" class="hero-arrow next" aria-label="Keyingi film">❯</button>
+
+      <div id="heroContent" class="hero-content">
+        <div class="hero-badges">
+          <span id="heroTypeBadge" class="pill-badge accent">FILM</span>
+          <span id="heroRatingBadge" class="pill-badge rating">Namuna reyting: IMDb 8.8</span>
+          <span id="heroAgeBadge" class="pill-badge">16+</span>
+        </div>
+        <h1 id="heroTitle" class="hero-title">Inception</h1>
+        <p id="heroOriginalSub" class="hero-original-sub">Original nomi: Inception • 2010</p>
+        <div id="heroMetaRow" class="hero-meta-row"></div>
+        <p id="heroDescription" class="hero-description"></p>
+        <div class="hero-actions">
+          <button id="heroPlayBtn" class="btn-primary">
+            <span>▶</span>
+            <span data-i18n="watchNow">Tomosha qilish</span>
+          </button>
+          <button id="heroDetailsBtn" class="btn-secondary">
+            <span>ⓘ</span>
+            <span data-i18n="moreInfo">Batafsil ma'lumot</span>
+          </button>
+          <button id="heroFavBtn" class="btn-secondary">
+            <span id="heroFavIcon">＋</span>
+            <span id="heroFavLabel">Mening ro'yxatimga qo'shish</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="heroDots" class="hero-dots" aria-label="Slayd ko'rsatkichlari"></div>
+    </section>
+
+    <!-- Advanced Filter & Sort Section -->
+    <section id="filterSection" class="filter-section" aria-label="Kengaytirilgan filtr va saralash">
+      <div class="filter-top-bar">
+        <div class="filter-heading-group">
+          <h2 class="filter-title" data-i18n="filterAndSort">Katalog filtrlari va saralash</h2>
+          <span id="totalCatalogBadge" class="catalog-counter-badge">102 ta kontent</span>
+        </div>
+        <div class="filter-controls-actions">
+          <button id="resetFiltersBtn" type="button" class="btn-ghost-sm" data-i18n="resetFilters">Filtrlarni tozalash</button>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <select id="filterType" class="filter-select" aria-label="Tur bo'yicha filtr"></select>
+        <select id="filterGenre" class="filter-select" aria-label="Janr bo'yicha filtr"></select>
+        <select id="filterYear" class="filter-select" aria-label="Yil bo'yicha filtr"></select>
+        <select id="filterRating" class="filter-select" aria-label="Namuna reyting bo'yicha filtr"></select>
+        <select id="filterCountry" class="filter-select" aria-label="Davlat bo'yicha filtr"></select>
+        <select id="filterLanguage" class="filter-select" aria-label="Til bo'yicha filtr"></select>
+        <select id="filterAge" class="filter-select" aria-label="Yosh chegarasi bo'yicha filtr"></select>
+        <select id="filterDuration" class="filter-select" aria-label="Davomiylik bo'yicha filtr"></select>
+        <select id="sortSelect" class="filter-select" aria-label="Saralash tartibi"></select>
+      </div>
+
+      <div id="filteredResultsPanel" class="filtered-results-panel" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <h3 id="filteredResultsTitle" style="font-size:1rem;font-weight:700;"></h3>
+          <span id="filteredResultsCount" style="font-size:0.84rem;color:var(--text-secondary);"></span>
+        </div>
+        <div id="filteredResultsGrid" class="filtered-grid"></div>
+      </div>
+    </section>
+
+    <!-- Continue Watching Section (Shown dynamically when history exists) -->
+    <section id="continueWatchingSection" class="carousel-section" style="display:none;" aria-label="Ko'rishni davom ettirish">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 class="section-title" data-i18n="continueWatching">Ko'rishni davom ettirish</h2>
+          <span id="continueCountBadge" class="section-count"></span>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-nav-btn" data-scroll-target="continueWatchingTrack" data-dir="-1" aria-label="Chapga">❮</button>
+          <button class="carousel-nav-btn" data-scroll-target="continueWatchingTrack" data-dir="1" aria-label="O'ngga">❯</button>
+        </div>
+      </div>
+      <div id="continueWatchingTrack" class="carousel-track"></div>
+    </section>
+
+    <!-- 18 Dynamic Homepage Carousels Container -->
+    <div id="carouselsContainer"></div>
+
+    <!-- My List / Favorites Band -->
+    <section id="myListSection" class="feature-band" aria-label="Mening ro'yxatim">
+      <div class="band-header">
+        <div>
+          <h2 class="section-title"><span data-i18n="myList">Mening ro'yxatim</span> (<span id="myListHeadingCount">0</span>)</h2>
+          <p class="band-subtitle" data-i18n="myListSubtitle">Saqlangan filmlar va seriallar brauzer xotirasida (localStorage) saqlanadi.</p>
+        </div>
+        <button id="clearMyListBtn" type="button" class="btn-ghost-sm" data-i18n="clearList">Ro'yxatni tozalash</button>
+      </div>
+      <div id="myListGrid" class="filtered-grid"></div>
+    </section>
+
+    <!-- Local Demo Profiles Band -->
+    <section id="profilesSection" class="feature-band" aria-label="Foydalanuvchi profillari">
+      <div class="band-header">
+        <div>
+          <h2 class="section-title" data-i18n="demoProfilesTitle">Foydalanuvchi profillari (Demo)</h2>
+          <p class="band-subtitle" data-i18n="demoProfilesSubtitle">Mahalliy demo profillar — haqiqiy autentifikatsiya yoki tashqi server ishlatilmaydi.</p>
+        </div>
+        <button id="addDemoProfileBtn" type="button" class="btn-primary" style="padding:9px 16px;font-size:0.84rem;" data-i18n="createProfile">+ Yangi demo profil</button>
+      </div>
+      <div id="profilesGrid" class="profiles-grid"></div>
+    </section>
+
+    <!-- Subscription Plans Band -->
+    <section id="plansSection" class="feature-band" aria-label="Obuna rejalari">
+      <div class="band-header">
+        <div>
+          <h2 class="section-title" data-i18n="plansTitle">Obuna rejalari (Namuna)</h2>
+          <p class="band-subtitle" data-i18n="plansSubtitle">Namoyish rejalari — haqiqiy to'lovlar amalga oshirilmaydi.</p>
+        </div>
+      </div>
+      <div id="plansGrid" class="plans-grid"></div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Search Overlay -->
+  <div id="searchOverlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="KINOXON qidiruv tizimi">
+    <div class="search-top-bar">
+      <div class="search-input-box">
+        <span>🔍</span>
+        <input id="searchInput" type="search" class="search-input" placeholder="Film, serial, aktyor, rejissyor, janr yoki yil bo'yicha qidiring..." autocomplete="off" />
+        <button id="clearSearchBtn" type="button" class="btn-ghost-sm" data-i18n="clear">Tozalash</button>
+      </div>
+      <button id="closeSearchBtn" type="button" class="btn-secondary" style="padding:11px 16px;">✕ <span data-i18n="close">Yopish</span></button>
+    </div>
+
+    <div class="search-meta-area">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:0.82rem;color:var(--text-secondary);" id="recentSearchesLabel">Oxirgi qidiruvlar:</span>
+        <button id="clearHistoryBtn" type="button" class="btn-ghost-sm" style="padding:4px 10px;font-size:0.75rem;" data-i18n="clearHistory">Tarixni o'chirish</button>
+      </div>
+      <div id="recentSearchesChips" class="recent-chips-row"></div>
+      <div id="searchResultSummary" style="margin-top:14px;font-size:0.9rem;color:var(--text-secondary);"></div>
+    </div>
+
+    <div id="searchResultsGrid" class="filtered-grid" style="max-width:1060px;width:100%;margin:0 auto;"></div>
+  </div>
+
+  <!-- Movie / Series Details Modal -->
+  <div id="detailsModalBackdrop" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="details-modal">
+      <button id="closeDetailsBtn" type="button" class="modal-close-btn" aria-label="Tafsilot oynasini yopish">✕</button>
+      <div id="detailsContent"></div>
+    </div>
+  </div>
+
+  <!-- HTML5 Video Player Modal -->
+  <div id="playerModalBackdrop" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="KINOXON Video Pleyer">
+    <div class="player-modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#111;border-bottom:1px solid var(--border-subtle);">
+        <div>
+          <div id="playerTitleText" style="font-weight:700;font-size:0.98rem;"></div>
+          <div id="playerPreviewNote" style="font-size:0.75rem;color:var(--warning);">Namoyish / Preview pleer — litsenziyalangan ochiq demo oqim</div>
+        </div>
+        <button id="closePlayerBtn" type="button" class="btn-ghost-sm">✕ <span data-i18n="close">Yopish</span></button>
+      </div>
+
+      <div id="playerStage" class="player-stage">
+        <video id="html5VideoPlayer" class="player-video" playsinline preload="metadata"></video>
+        <div id="subtitleOverlay" class="player-subtitle-overlay" style="display:none;"></div>
+      </div>
+
+      <div class="player-controls-bar">
+        <div class="player-seek-row">
+          <span id="playerCurrentTime" class="player-time-text">00:00</span>
+          <input id="playerSeekSlider" type="range" min="0" max="100" value="0" step="0.1" class="player-seek-slider" aria-label="Ijro vaqti" />
+          <span id="playerDurationTime" class="player-time-text">00:00</span>
+        </div>
+
+        <div class="player-buttons-row">
+          <div class="player-left-controls">
+            <button id="playerPlayPauseBtn" type="button" class="player-ctrl-btn">▶ <span id="playPauseLabel">Ijro</span></button>
+            <button id="playerPrevEpBtn" type="button" class="player-ctrl-btn" style="display:none;">⏮ <span data-i18n="prevEp">Oldingi qism</span></button>
+            <button id="playerNextEpBtn" type="button" class="player-ctrl-btn" style="display:none;"><span data-i18n="nextEp">Keyingi qism</span> ⏭</button>
+            <button id="playerMuteBtn" type="button" class="player-ctrl-btn">🔊</button>
+            <input id="playerVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.8" style="width:76px;accent-color:var(--accent);" aria-label="Ovoz balandligi" />
+          </div>
+
+          <div class="player-right-controls">
+            <select id="playerSpeedSelect" class="filter-select" style="width:auto;padding:5px 8px;font-size:0.78rem;" aria-label="Ijro tezligi">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+            </select>
+            <button id="playerSubtitlesBtn" type="button" class="player-ctrl-btn">CC</button>
+            <button id="playerPipBtn" type="button" class="player-ctrl-btn">PiP</button>
+            <button id="playerFullscreenBtn" type="button" class="player-ctrl-btn">⛶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications & Info Modal -->
+  <div id="infoModalBackdrop" class="overlay-backdrop" role="dialog" aria-modal="true">
+    <div class="small-modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h3 id="infoModalTitle" style="font-size:1.08rem;font-weight:800;"></h3>
+        <button id="closeInfoModalBtn" type="button" class="icon-btn" aria-label="Yopish">✕</button>
+      </div>
+      <div id="infoModalBody" style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-logo" style="margin-bottom:12px;">
+          <span class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 4.5L19 12L7 19.5V4.5Z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">KINO<span>XON</span></span>
+        </div>
+        <p style="font-size:0.84rem;color:var(--text-secondary);line-height:1.6;" data-i18n="footerAboutText">
+          KINOXON — zamonaviy kino, serial va animatsiyalar striming platformasi interfeysi. Namuna reytinglar va lokal demo profillar bilan ishlaydi.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title" data-i18n="platformCol">Platforma</h4>
+        <ul class="footer-links-list">
+          <li><button type="button" class="footer-link-btn" data-footer-modal="about" data-i18n="aboutUs">Biz haqimizda</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-modal="help" data-i18n="help">Yordam</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-modal="faq" data-i18n="faq">FAQ</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-modal="contact" data-i18n="contact">Aloqa</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title" data-i18n="legalCol">Huquqiy ma'lumotlar</h4>
+        <ul class="footer-links-list">
+          <li><button type="button" class="footer-link-btn" data-footer-modal="privacy" data-i18n="privacy">Maxfiylik siyosati</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-modal="terms" data-i18n="terms">Foydalanish shartlari</button></li>
+          <li><a href="#plansSection" class="footer-link-btn" data-i18n="subscriptionPlans">Obuna rejalari</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title" data-i18n="socialCol">Ijtimoiy tarmoqlar</h4>
+        <ul class="footer-links-list">
+          <li><button type="button" class="footer-link-btn" data-social="Telegram">Telegram (@kinoxon_uz)</button></li>
+          <li><button type="button" class="footer-link-btn" data-social="Instagram">Instagram (@kinoxon.tv)</button></li>
+          <li><button type="button" class="footer-link-btn" data-social="YouTube">YouTube (KINOXON Official)</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span data-i18n="copyright">© 2026 KINOXON. Barcha huquqlar himoyalangan. Reytinglar namoyish maqsadida keltirilgan.</span>
+      <span>HTML5 • CSS3 • Vanilla ES6+</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       KINOXON STREAMING PLATFORM — APPLICATION LOGIC (script.js equivalent)
+       ========================================================================== */
+    (() => {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        FAVORITES: 'kinoxon_favorites_v1',
+        HISTORY: 'kinoxon_history_v1',
+        SEARCH_HISTORY: 'kinoxon_search_history_v1',
+        PROFILES: 'kinoxon_profiles_v1',
+        ACTIVE_PROFILE_ID: 'kinoxon_active_profile_v1',
+        LANG: 'kinoxon_lang_v1',
+        PLAN: 'kinoxon_plan_v1'
+      };
+
+      const UI_TRANSLATIONS = {
+        uz: {
+          navHome: 'Bosh sahifa',
+          navMovies: 'Filmlar',
+          navSeries: 'Seriallar',
+          navGenres: 'Janrlar',
+          navNew: 'Yangi filmlar',
+          navPopular: 'Mashhurlar',
+          navMyList: "Mening ro'yxatim",
+          watchNow: 'Tomosha qilish',
+          moreInfo: "Batafsil ma'lumot",
+          addToList: "Mening ro'yxatimga qo'shish",
+          inMyList: "Ro'yxatda bor",
+          filterAndSort: 'Katalog filtrlari va saralash',
+          resetFilters: 'Filtrlarni tozalash',
+          continueWatching: "Ko'rishni davom ettirish",
+          myList: "Mening ro'yxatim",
+          myListSubtitle: "Saqlangan filmlar va seriallar brauzer xotirasida (localStorage) saqlanadi.",
+          clearList: "Ro'yxatni tozalash",
+          demoProfilesTitle: 'Foydalanuvchi profillari (Demo)',
+          demoProfilesSubtitle: 'Mahalliy demo profillar — haqiqiy autentifikatsiya ishlatilmaydi.',
+          createProfile: '+ Yangi demo profil',
+          plansTitle: 'Obuna rejalari (Namuna)',
+          plansSubtitle: "Namoyish rejalari — haqiqiy to'lovlar amalga oshirilmaydi.",
+          editProfile: 'Profilni tahrirlash',
+          watchHistory: "Ko'rish tarixi",
+          subscriptionPlans: 'Obuna rejalari',
+          demoLogout: 'Chiqish (Demo)',
+          clear: 'Tozalash',
+          close: 'Yopish',
+          clearHistory: "Tarixni o'chirish",
+          prevEp: 'Oldingi qism',
+          nextEp: 'Keyingi qism',
+          footerAboutText: 'KINOXON — zamonaviy kino, serial va animatsiyalar striming platformasi interfeysi. Namuna reytinglar va lokal demo profillar bilan ishlaydi.',
+          platformCol: 'Platforma',
+          aboutUs: 'Biz haqimizda',
+          help: 'Yordam',
+          faq: 'FAQ',
+          contact: 'Aloqa',
+          legalCol: "Huquqiy ma'lumotlar",
+          privacy: 'Maxfiylik siyosati',
+          terms: 'Foydalanish shartlari',
+          socialCol: 'Ijtimoiy tarmoqlar',
+          copyright: '© 2026 KINOXON. Barcha huquqlar himoyalangan. Reytinglar namoyish maqsadida keltirilgan.'
+        },
+        ru: {
+          navHome: 'Главная',
+          navMovies: 'Фильмы',
+          navSeries: 'Сериалы',
+          navGenres: 'Жанры',
+          navNew: 'Новинки',
+          navPopular: 'Популярное',
+          navMyList: 'Мой список',
+          watchNow: 'Смотреть',
+          moreInfo: 'Подробнее',
+          addToList: 'В мой список',
+          inMyList: 'В списке',
+          filterAndSort: 'Фильтры и сортировка каталога',
+          resetFilters: 'Сбросить фильтры',
+          continueWatching: 'Продолжить просмотр',
+          myList: 'Мой список',
+          myListSubtitle: 'Избранные фильмы и сериалы сохраняются локально в браузере (localStorage).',
+          clearList: 'Очистить список',
+          demoProfilesTitle: 'Профили пользователей (Демо)',
+          demoProfilesSubtitle: 'Локальные демо-профили без реальной авторизации.',
+          createProfile: '+ Новый демо-профиль',
+          plansTitle: 'Тарифные планы (Демо)',
+          plansSubtitle: 'Демонстрационные планы — реальные платежи не проводятся.',
+          editProfile: 'Редактировать профиль',
+          watchHistory: 'История просмотров',
+          subscriptionPlans: 'Тарифные планы',
+          demoLogout: 'Выйти (Демо)',
+          clear: 'Очистить',
+          close: 'Закрыть',
+          clearHistory: 'Очистить историю',
+          prevEp: 'Пред. серия',
+          nextEp: 'След. серия',
+          footerAboutText: 'KINOXON — современный интерфейс стриминговой платформы фильмов, сериалов и анимации.',
+          platformCol: 'Платформа',
+          aboutUs: 'О нас',
+          help: 'Помощь',
+          faq: 'FAQ',
+          contact: 'Контакты',
+          legalCol: 'Правовая информация',
+          privacy: 'Политика конфиденциальности',
+          terms: 'Условия использования',
+          socialCol: 'Социальные сети',
+          copyright: '© 2026 KINOXON. Все права защищены. Рейтинги приведены в демонстрационных целях.'
+        },
+        en: {
+          navHome: 'Home',
+          navMovies: 'Movies',
+          navSeries: 'TV Series',
+          navGenres: 'Genres',
+          navNew: 'New Releases',
+          navPopular: 'Popular',
+          navMyList: 'My List',
+          watchNow: 'Watch Now',
+          moreInfo: 'More Info',
+          addToList: 'Add to My List',
+          inMyList: 'In My List',
+          filterAndSort: 'Catalog Filters & Sorting',
+          resetFilters: 'Reset Filters',
+          continueWatching: 'Continue Watching',
+          myList: 'My List',
+          myListSubtitle: 'Saved movies and series are stored locally in your browser (localStorage).',
+          clearList: 'Clear List',
+          demoProfilesTitle: 'User Profiles (Demo)',
+          demoProfilesSubtitle: 'Local demo profiles — no real authentication or external backend.',
+          createProfile: '+ New Demo Profile',
+          plansTitle: 'Subscription Plans (Demo)',
+          plansSubtitle: 'Demonstration plans — no real payments are processed.',
+          editProfile: 'Edit Profile',
+          watchHistory: 'Watch History',
+          subscriptionPlans: 'Subscription Plans',
+          demoLogout: 'Sign Out (Demo)',
+          clear: 'Clear',
+          close: 'Close',
+          clearHistory: 'Clear History',
+          prevEp: 'Prev Episode',
+          nextEp: 'Next Episode',
+          footerAboutText: 'KINOXON — modern streaming interface for movies, TV series, and animation with sample ratings and local demo profiles.',
+          platformCol: 'Platform',
+          aboutUs: 'About Us',
+          help: 'Help',
+          faq: 'FAQ',
+          contact: 'Contact',
+          legalCol: 'Legal',
+          privacy: 'Privacy Policy',
+          terms: 'Terms of Service',
+          socialCol: 'Social Media',
+          copyright: '© 2026 KINOXON. All rights reserved. Ratings shown are demonstration sample values.'
+        }
+      };
+
+      const NOTIFICATIONS_LIST = [
+        { id: 'n1', tag: "Yangi filmlar qo'shildi", text: 'Dune: Part Two, Oppenheimer va Gladiator II namuna katalogga qo‘shildi.', time: '12 daqiqa oldin' },
+        { id: 'n2', tag: 'Yangi serial chiqdi', text: 'House of the Dragon va The Last of Us fasllari ko‘rishga tayyor.', time: '1 soat oldin' },
+        { id: 'n3', tag: 'Siz uchun tavsiya', text: 'Sizning didingizga mos fantastika va triller filmlari jamlandi.', time: '3 soat oldin' },
+        { id: 'n4', tag: 'Yangi qismlar mavjud', text: 'Stranger Things, Arcane va Better Call Saul yangi qismlari ro‘yxatda.', time: 'Bugun' }
+      ];
+
+      const SUBSCRIPTION_PLANS = [
+        {
+          id: 'basic',
+          name: 'Basic (Demo)',
+          price: '$4.99 / oy',
+          quality: 'HD (720p)',
+          devices: '1 qurilma',
+          popular: false,
+          features: ['720p HD namuna oqim', '1 ta qurilmada ko‘rish', "Mening ro'yxatim va tarix"]
+        },
+        {
+          id: 'standard',
+          name: 'Standard (Demo)',
+          price: '$8.99 / oy',
+          quality: 'Full HD (1080p)',
+          devices: '2 qurilma',
+          popular: true,
+          features: ['1080p Full HD namuna oqim', '2 ta qurilmada bir vaqtda', 'Subtitr va tezlik boshqaruvi']
+        },
+        {
+          id: 'premium',
+          name: 'Premium (Demo)',
+          price: '$12.99 / oy',
+          quality: '4K UHD + HDR (Namuna)',
+          devices: '4 qurilma',
+          popular: false,
+          features: ['4K UHD namuna sifat', '4 ta qurilma + ko‘p demo profil', 'Barcha janr va katalog imkoniyatlari']
+        }
+      ];
+
+      /**
+       * Generates a crisp SVG data URI artwork so every single movie poster,
+       * backdrop, and episode thumbnail loads reliably offline/online with zero broken URLs.
+       */
+      function createCinemaArtwork(title, subtitle, genre, isLandscape = false) {
+        const palettes = {
+          'Fantastika': ['#0F2027', '#203A43', '#2C5364', '#00D4FF'],
+          'Jangari': ['#1A0909', '#4A1010', '#8C1616', '#E50914'],
+          'Drama': ['#14121D', '#2A2438', '#352F44', '#C8A96E'],
+          'Triller': ['#0B0F17', '#192231', '#263349', '#64DFDF'],
+          'Komediya': ['#231903', '#4A3506', '#7A5609', '#FFD166'],
+          "Qo'rqinchli": ['#0D0608', '#260A10', '#450E18', '#FF2A55'],
+          'Romantik': ['#240B18', '#4D1430', '#7A1E4C', '#FF758F'],
+          'Sarguzasht': ['#0B1F17', '#153B2C', '#1F5C43', '#52B788'],
+          'Animatsiya': ['#16113A', '#2D2175', '#4733B8', '#A882FF'],
+          'Hujjatli': ['#101820', '#1E2D3D', '#2F465E', '#74C0FC'],
+          'Oilaviy': ['#12232E', '#1D3B4E', '#2A5670', '#72EFDD']
+        };
+        const [c1, c2, c3, accent] = palettes[genre] || ['#121212', '#1F1F1F', '#2E2E2E', '#E50914'];
+        const w = isLandscape ? 1280 : 600;
+        const h = isLandscape ? 720 : 900;
+        const safeTitle = String(title).replace(/[<>&"]/g, '');
+        const safeSub = String(subtitle).replace(/[<>&"]/g, '');
+        const safeGenre = String(genre).replace(/[<>&"]/g, '');
+
+        const lines = [];
+        const maxChars = isLandscape ? 32 : 16;
+        const words = safeTitle.split(' ');
+        let current = '';
+        for (const word of words) {
+          const test = current ? `${current} ${word}` : word;
+          if (test.length > maxChars && current) {
+            lines.push(current);
+            current = word;
+          } else {
+            current = test;
+          }
+        }
+        if (current) lines.push(current);
+
+        const fontSize = isLandscape ? 58 : 44;
+        const startY = isLandscape ? 280 : 390;
+        const titleSvg = lines
+          .slice(0, 3)
+          .map((line, idx) => `<text x="${isLandscape ? 80 : 48}" y="${startY + idx * (fontSize + 10)}" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="${fontSize}">${line}</text>`)
+          .join('');
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="55%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="${c3}"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="80%" cy="22%" r="55%">
+              <stop offset="0%" stop-color="${accent}" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="${w}" height="${h}" fill="url(#bg)"/>
+          <rect width="${w}" height="${h}" fill="url(#glow)"/>
+          <rect x="${isLandscape ? 80 : 48}" y="${isLandscape ? 190 : 285}" width="92" height="5" rx="2.5" fill="${accent}"/>
+          <text x="${isLandscape ? 80 : 48}" y="${isLandscape ? 168 : 262}" fill="${accent}" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="3">${safeGenre.toUpperCase()}</text>
+          ${titleSvg}
+          <text x="${isLandscape ? 80 : 48}" y="${h - (isLandscape ? 76 : 90)}" fill="#D0D0D0" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="24">${safeSub}</text>
+          <text x="${w - (isLandscape ? 80 : 48)}" y="${h - 36}" text-anchor="end" fill="#9A9A9A" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="20" letter-spacing="4">KINOXON</text>
+        </svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      }
+
+      const SAMPLE_VIDEO_STREAMS = [
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4'
+      ];
+
+      function buildSeriesSeasons(title, genre, seasonsCount, episodesPerSeason) {
+        const seasons = [];
+        for (let s = 1; s <= seasonsCount; s++) {
+          const episodes = [];
+          for (let e = 1; e <= episodesPerSeason; e++) {
+            episodes.push({
+              episodeNumber: e,
+              title: `${s}-fasl, ${e}-qism: ${title} — Burilish nuqtasi`,
+              description: `"${title}" serialining ${s}-fasl ${e}-qismida qahramonlar yangi sinov va kutilmagan qarorlar oldida turadilar.`,
+              duration: `${42 + ((s + e) % 16)} daq`,
+              thumbnail: createCinemaArtwork(`${title} S${s}E${e}`, `${s}-fasl • ${e}-qism`, genre, true)
+            });
+          }
+          seasons.push({
+            seasonNumber: s,
+            title: `${s}-fasl`,
+            episodes
+          });
+        }
+        return seasons;
+      }
+
+      /**
+       * 102 UNIQUE MOVIES, TV SERIES & ANIMATIONS (Zero Duplicates)
+       * Includes every requested movie, TV series, and animation title plus additional
+       * Uzbek-language and international titles to reach 102 entries.
+       */
+      const RAW_CATALOG_ITEMS = [
+        // --- REQUESTED MOVIES (30) ---
+        ['Inception', 'Inception', 2010, 'Fantastika', ['Fantastika', 'Triller', 'Jangari'], 'movie', 8.8, '13+', '148 daq', 'AQSh', 'Christopher Nolan', ['Leonardo DiCaprio', 'Joseph Gordon-Levitt', 'Elliot Page'], "O'zbekcha / Inglizcha", true, true, false],
+        ['Interstellar', 'Interstellar', 2014, 'Fantastika', ['Fantastika', 'Drama', 'Sarguzasht'], 'movie', 8.7, '13+', '169 daq', 'AQSh', 'Christopher Nolan', ['Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain'], "O'zbekcha / Inglizcha", true, true, false],
+        ['The Dark Knight', 'The Dark Knight', 2008, 'Jangari', ['Jangari', 'Triller', 'Drama'], 'movie', 9.0, '16+', '152 daq', 'AQSh', 'Christopher Nolan', ['Christian Bale', 'Heath Ledger', 'Aaron Eckhart'], "O'zbekcha / Inglizcha", true, true, false],
+        ['The Batman', 'The Batman', 2022, 'Jangari', ['Jangari', 'Triller', 'Drama'], 'movie', 7.8, '16+', '176 daq', 'AQSh', 'Matt Reeves', ['Robert Pattinson', 'Zoë Kravitz', 'Jeffrey Wright'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Joker', 'Joker', 2019, 'Drama', ['Drama', 'Triller'], 'movie', 8.4, '18+', '122 daq', 'AQSh', 'Todd Phillips', ['Joaquin Phoenix', 'Robert De Niro', 'Zazie Beetz'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Dune', 'Dune: Part One', 2021, 'Fantastika', ['Fantastika', 'Sarguzasht', 'Drama'], 'movie', 8.0, '13+', '155 daq', 'AQSh', 'Denis Villeneuve', ['Timothée Chalamet', 'Rebecca Ferguson', 'Oscar Isaac'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Dune: Part Two', 'Dune: Part Two', 2024, 'Fantastika', ['Fantastika', 'Sarguzasht', 'Jangari'], 'movie', 8.5, '13+', '166 daq', 'AQSh', 'Denis Villeneuve', ['Timothée Chalamet', 'Zendaya', 'Austin Butler'], "O'zbekcha / Inglizcha", true, true, true],
+        ['Oppenheimer', 'Oppenheimer', 2023, 'Drama', ['Drama', 'Triller', 'Hujjatli'], 'movie', 8.3, '16+', '180 daq', 'AQSh', 'Christopher Nolan', ['Cillian Murphy', 'Emily Blunt', 'Robert Downey Jr.'], "O'zbekcha / Inglizcha", true, true, true],
+        ['The Matrix', 'The Matrix', 1999, 'Fantastika', ['Fantastika', 'Jangari'], 'movie', 8.7, '16+', '136 daq', 'AQSh', 'Lana & Lilly Wachowski', ['Keanu Reeves', 'Laurence Fishburne', 'Carrie-Anne Moss'], "O'zbekcha / Inglizcha", false, true, false],
+        ['John Wick', 'John Wick', 2014, 'Jangari', ['Jangari', 'Triller'], 'movie', 7.5, '18+', '101 daq', 'AQSh', 'Chad Stahelski', ['Keanu Reeves', 'Michael Nyqvist', 'Ian McShane'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Gladiator', 'Gladiator', 2000, 'Jangari', ['Jangari', 'Drama', 'Sarguzasht'], 'movie', 8.5, '16+', '155 daq', 'AQSh', 'Ridley Scott', ['Russell Crowe', 'Joaquin Phoenix', 'Connie Nielsen'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Avatar', 'Avatar', 2009, 'Fantastika', ['Fantastika', 'Sarguzasht', 'Jangari'], 'movie', 7.9, '13+', '162 daq', 'AQSh', 'James Cameron', ['Sam Worthington', 'Zoe Saldaña', 'Sigourney Weaver'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Avatar: The Way of Water', 'Avatar: The Way of Water', 2022, 'Fantastika', ['Fantastika', 'Sarguzasht', 'Oilaviy'], 'movie', 7.6, '13+', '192 daq', 'AQSh', 'James Cameron', ['Sam Worthington', 'Kate Winslet', 'Sigourney Weaver'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Titanic', 'Titanic', 1997, 'Romantik', ['Romantik', 'Drama'], 'movie', 7.9, '13+', '194 daq', 'AQSh', 'James Cameron', ['Leonardo DiCaprio', 'Kate Winslet', 'Billy Zane'], "O'zbekcha / Inglizcha", false, false, false],
+        ['The Shawshank Redemption', 'The Shawshank Redemption', 1994, 'Drama', ['Drama'], 'movie', 9.3, '16+', '142 daq', 'AQSh', 'Frank Darabont', ['Tim Robbins', 'Morgan Freeman', 'Bob Gunton'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Fight Club', 'Fight Club', 1999, 'Drama', ['Drama', 'Triller'], 'movie', 8.8, '18+', '139 daq', 'AQSh', 'David Fincher', ['Brad Pitt', 'Edward Norton', 'Helena Bonham Carter'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Forrest Gump', 'Forrest Gump', 1994, 'Drama', ['Drama', 'Romantik', 'Komediya'], 'movie', 8.8, '13+', '142 daq', 'AQSh', 'Robert Zemeckis', ['Tom Hanks', 'Robin Wright', 'Gary Sinise'], "O'zbekcha / Inglizcha", false, false, false],
+        ['The Green Mile', 'The Green Mile', 1999, 'Drama', ['Drama', 'Fantastika'], 'movie', 8.6, '16+', '189 daq', 'AQSh', 'Frank Darabont', ['Tom Hanks', 'Michael Clarke Duncan', 'David Morse'], "O'zbekcha / Inglizcha", false, false, false],
+        ['The Wolf of Wall Street', 'The Wolf of Wall Street', 2013, 'Komediya', ['Komediya', 'Drama'], 'movie', 8.2, '18+', '180 daq', 'AQSh', 'Martin Scorsese', ['Leonardo DiCaprio', 'Jonah Hill', 'Margot Robbie'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Spider-Man: No Way Home', 'Spider-Man: No Way Home', 2021, 'Jangari', ['Jangari', 'Fantastika', 'Sarguzasht'], 'movie', 8.2, '13+', '148 daq', 'AQSh', 'Jon Watts', ['Tom Holland', 'Zendaya', 'Benedict Cumberbatch'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Avengers: Endgame', 'Avengers: Endgame', 2019, 'Jangari', ['Jangari', 'Fantastika', 'Sarguzasht'], 'movie', 8.4, '13+', '181 daq', 'AQSh', 'Anthony & Joe Russo', ['Robert Downey Jr.', 'Chris Evans', 'Scarlett Johansson'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Iron Man', 'Iron Man', 2008, 'Jangari', ['Jangari', 'Fantastika'], 'movie', 7.9, '13+', '126 daq', 'AQSh', 'Jon Favreau', ['Robert Downey Jr.', 'Gwyneth Paltrow', 'Jeff Bridges'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Doctor Strange', 'Doctor Strange', 2016, 'Fantastika', ['Fantastika', 'Jangari', 'Sarguzasht'], 'movie', 7.5, '13+', '115 daq', 'AQSh', 'Scott Derrickson', ['Benedict Cumberbatch', 'Chiwetel Ejiofor', 'Rachel McAdams'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Black Panther', 'Black Panther', 2018, 'Jangari', ['Jangari', 'Fantastika', 'Sarguzasht'], 'movie', 7.3, '13+', '134 daq', 'AQSh', 'Ryan Coogler', ['Chadwick Boseman', 'Michael B. Jordan', "Lupita Nyong'o"], "O'zbekcha / Inglizcha", false, false, false],
+        ['Guardians of the Galaxy', 'Guardians of the Galaxy', 2014, 'Sarguzasht', ['Sarguzasht', 'Komediya', 'Fantastika'], 'movie', 8.0, '13+', '121 daq', 'AQSh', 'James Gunn', ['Chris Pratt', 'Zoe Saldaña', 'Dave Bautista'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Top Gun: Maverick', 'Top Gun: Maverick', 2022, 'Jangari', ['Jangari', 'Drama'], 'movie', 8.2, '13+', '130 daq', 'AQSh', 'Joseph Kosinski', ['Tom Cruise', 'Miles Teller', 'Jennifer Connelly'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Mission: Impossible', 'Mission: Impossible — Dead Reckoning', 2023, 'Jangari', ['Jangari', 'Triller', 'Sarguzasht'], 'movie', 7.7, '13+', '163 daq', 'AQSh', 'Christopher McQuarrie', ['Tom Cruise', 'Hayley Atwell', 'Rebecca Ferguson'], "O'zbekcha / Inglizcha", false, false, true],
+        ['Fast & Furious', 'The Fast and the Furious', 2001, 'Jangari', ['Jangari', 'Triller'], 'movie', 6.8, '13+', '106 daq', 'AQSh', 'Rob Cohen', ['Vin Diesel', 'Paul Walker', 'Michelle Rodriguez'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Transformers', 'Transformers', 2007, 'Fantastika', ['Fantastika', 'Jangari', 'Sarguzasht'], 'movie', 7.0, '13+', '144 daq', 'AQSh', 'Michael Bay', ['Shia LaBeouf', 'Megan Fox', 'Josh Duhamel'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Jurassic World', 'Jurassic World', 2015, 'Sarguzasht', ['Sarguzasht', 'Fantastika', 'Triller'], 'movie', 6.9, '13+', '124 daq', 'AQSh', 'Colin Trevorrow', ['Chris Pratt', 'Bryce Dallas Howard', 'Irrfan Khan'], "O'zbekcha / Inglizcha", false, false, false],
+
+        // --- REQUESTED TV SERIES (24) ---
+        ['Breaking Bad', 'Breaking Bad', 2008, 'Drama', ['Drama', 'Triller'], 'series', 9.5, '18+', '5 fasl', 'AQSh', 'Vince Gilligan', ['Bryan Cranston', 'Aaron Paul', 'Anna Gunn'], "O'zbekcha / Inglizcha", true, true, false, 5, 62],
+        ['Better Call Saul', 'Better Call Saul', 2015, 'Drama', ['Drama', 'Triller'], 'series', 9.0, '16+', '6 fasl', 'AQSh', 'Vince Gilligan & Peter Gould', ['Bob Odenkirk', 'Rhea Seehorn', 'Jonathan Banks'], "O'zbekcha / Inglizcha", false, true, false, 6, 63],
+        ['Stranger Things', 'Stranger Things', 2016, 'Fantastika', ['Fantastika', "Qo'rqinchli", 'Drama'], 'series', 8.7, '16+', '4 fasl', 'AQSh', 'The Duffer Brothers', ['Millie Bobby Brown', 'Finn Wolfhard', 'David Harbour'], "O'zbekcha / Inglizcha", true, true, false, 4, 34],
+        ['Wednesday', 'Wednesday', 2022, 'Triller', ['Triller', 'Komediya', 'Fantastika'], 'series', 8.1, '13+', '1 fasl', 'AQSh', 'Alfred Gough & Miles Millar', ['Jenna Ortega', 'Emma Myers', 'Catherine Zeta-Jones'], "O'zbekcha / Inglizcha", false, true, false, 1, 8],
+        ['Dark', 'Dark', 2017, 'Fantastika', ['Fantastika', 'Triller', 'Drama'], 'series', 8.7, '16+', '3 fasl', 'Germaniya', 'Baran bo Odar & Jantje Friese', ['Louis Hofmann', 'Lisa Vicari', 'Oliver Masucci'], "O'zbekcha / Nemischa", false, true, false, 3, 26],
+        ['The Witcher', 'The Witcher', 2019, 'Fantastika', ['Fantastika', 'Sarguzasht', 'Jangari'], 'series', 8.0, '18+', '3 fasl', 'AQSh', 'Lauren Schmidt Hissrich', ['Henry Cavill', 'Anya Chalotra', 'Freya Allan'], "O'zbekcha / Inglizcha", false, false, false, 3, 24],
+        ['Squid Game', 'Squid Game', 2021, 'Triller', ['Triller', 'Drama'], 'series', 8.0, '18+', '2 fasl', 'Janubiy Koreya', 'Hwang Dong-hyuk', ['Lee Jung-jae', 'Park Hae-soo', 'Wi Ha-jun'], "O'zbekcha / Koreyscha", false, true, true, 2, 16],
+        ['Money Heist', 'La Casa de Papel', 2017, 'Triller', ['Triller', 'Jangari', 'Drama'], 'series', 8.2, '16+', '5 fasl', 'Ispaniya', 'Álex Pina', ['Álvaro Morte', 'Úrsula Corberó', 'Pedro Alonso'], "O'zbekcha / Ispancha", false, true, false, 5, 41],
+        ['Peaky Blinders', 'Peaky Blinders', 2013, 'Drama', ['Drama', 'Jangari'], 'series', 8.8, '18+', '6 fasl', 'Buyuk Britaniya', 'Steven Knight', ['Cillian Murphy', 'Paul Anderson', 'Helen McCrory'], "O'zbekcha / Inglizcha", false, true, false, 6, 36],
+        ['The Last of Us', 'The Last of Us', 2023, 'Drama', ['Drama', 'Fantastika', "Qo'rqinchli"], 'series', 8.7, '18+', '1 fasl', 'AQSh', 'Craig Mazin & Neil Druckmann', ['Pedro Pascal', 'Bella Ramsey', 'Anna Torv'], "O'zbekcha / Inglizcha", true, true, true, 1, 9],
+        ['Game of Thrones', 'Game of Thrones', 2011, 'Fantastika', ['Fantastika', 'Drama', 'Sarguzasht'], 'series', 9.2, '18+', '8 fasl', 'AQSh', 'David Benioff & D. B. Weiss', ['Emilia Clarke', 'Kit Harington', 'Peter Dinklage'], "O'zbekcha / Inglizcha", false, true, false, 8, 73],
+        ['House of the Dragon', 'House of the Dragon', 2022, 'Fantastika', ['Fantastika', 'Drama', 'Jangari'], 'series', 8.4, '18+', '2 fasl', 'AQSh', 'Ryan Condal & George R. R. Martin', ['Emma D’Arcy', 'Matt Smith', 'Olivia Cooke'], "O'zbekcha / Inglizcha", false, true, true, 2, 18],
+        ['The Walking Dead', 'The Walking Dead', 2010, 'Qo\'rqinchli', ["Qo'rqinchli", 'Drama', 'Triller'], 'series', 8.1, '18+', '11 fasl', 'AQSh', 'Frank Darabont', ['Andrew Lincoln', 'Norman Reedus', 'Melissa McBride'], "O'zbekcha / Inglizcha", false, false, false, 11, 177],
+        ['Sherlock', 'Sherlock', 2010, 'Triller', ['Triller', 'Drama'], 'series', 9.1, '16+', '4 fasl', 'Buyuk Britaniya', 'Mark Gatiss & Steven Moffat', ['Benedict Cumberbatch', 'Martin Freeman', 'Andrew Scott'], "O'zbekcha / Inglizcha", false, false, false, 4, 13],
+        ['The Boys', 'The Boys', 2019, 'Jangari', ['Jangari', 'Komediya', 'Fantastika'], 'series', 8.7, '18+', '4 fasl', 'AQSh', 'Eric Kripke', ['Karl Urban', 'Jack Quaid', 'Antony Starr'], "O'zbekcha / Inglizcha", false, true, false, 4, 32],
+        ["The Queen's Gambit", "The Queen's Gambit", 2020, 'Drama', ['Drama'], 'series', 8.5, '16+', '1 fasl', 'AQSh', 'Scott Frank & Allan Scott', ['Anya Taylor-Joy', 'Bill Camp', 'Marielle Heller'], "O'zbekcha / Inglizcha", false, false, false, 1, 7],
+        ['Black Mirror', 'Black Mirror', 2011, 'Fantastika', ['Fantastika', 'Triller', 'Drama'], 'series', 8.7, '18+', '6 fasl', 'Buyuk Britaniya', 'Charlie Brooker', ['Daniel Kaluuya', 'Bryce Dallas Howard', 'Jesse Plemons'], "O'zbekcha / Inglizcha", false, false, false, 6, 27],
+        ['Prison Break', 'Prison Break', 2005, 'Triller', ['Triller', 'Jangari', 'Drama'], 'series', 8.3, '16+', '5 fasl', 'AQSh', 'Paul Scheuring', ['Wentworth Miller', 'Dominic Purcell', 'Amaury Nolasco'], "O'zbekcha / Inglizcha", false, false, false, 5, 90],
+        ['Lost', 'Lost', 2004, 'Sarguzasht', ['Sarguzasht', 'Fantastika', 'Drama'], 'series', 8.3, '16+', '6 fasl', 'AQSh', 'J. J. Abrams & Damon Lindelof', ['Matthew Fox', 'Evangeline Lilly', 'Josh Holloway'], "O'zbekcha / Inglizcha", false, false, false, 6, 121],
+        ['The Mandalorian', 'The Mandalorian', 2019, 'Sarguzasht', ['Sarguzasht', 'Fantastika', 'Jangari'], 'series', 8.7, '13+', '3 fasl', 'AQSh', 'Jon Favreau', ['Pedro Pascal', 'Carl Weathers', 'Giancarlo Esposito'], "O'zbekcha / Inglizcha", false, false, false, 3, 24],
+        ['Loki', 'Loki', 2021, 'Fantastika', ['Fantastika', 'Sarguzasht', 'Jangari'], 'series', 8.2, '13+', '2 fasl', 'AQSh', 'Michael Waldron', ['Tom Hiddleston', 'Sophia Di Martino', 'Owen Wilson'], "O'zbekcha / Inglizcha", false, false, false, 2, 12],
+        ['Fallout', 'Fallout', 2024, 'Fantastika', ['Fantastika', 'Sarguzasht', 'Drama'], 'series', 8.4, '18+', '1 fasl', 'AQSh', 'Geneva Robertson-Dworet & Graham Wagner', ['Ella Purnell', 'Aaron Moten', 'Walton Goggins'], "O'zbekcha / Inglizcha", false, true, true, 1, 8],
+        ['The Bear', 'The Bear', 2022, 'Drama', ['Drama', 'Komediya'], 'series', 8.6, '16+', '3 fasl', 'AQSh', 'Christopher Storer', ['Jeremy Allen White', 'Ayo Edebiri', 'Ebon Moss-Bachrach'], "O'zbekcha / Inglizcha", false, false, true, 3, 28],
+        ['Arcane', 'Arcane', 2021, 'Animatsiya', ['Animatsiya', 'Fantastika', 'Drama'], 'series', 9.0, '16+', '2 fasl', 'Fransiya / AQSh', 'Christian Linke & Alex Yee', ['Hailee Steinfeld', 'Ella Purnell', 'Katie Leung'], "O'zbekcha / Inglizcha", true, true, true, 2, 18],
+
+        // --- REQUESTED ANIMATION (12) ---
+        ['Spider-Man: Across the Spider-Verse', 'Spider-Man: Across the Spider-Verse', 2023, 'Animatsiya', ['Animatsiya', 'Jangari', 'Sarguzasht'], 'animation', 8.6, '13+', '140 daq', 'AQSh', 'Joaquim Dos Santos, Kemp Powers & Justin K. Thompson', ['Shameik Moore', 'Hailee Steinfeld', 'Oscar Isaac'], "O'zbekcha / Inglizcha", true, true, true],
+        ['Inside Out', 'Inside Out', 2015, 'Animatsiya', ['Animatsiya', 'Oilaviy', 'Komediya'], 'animation', 8.1, '6+', '95 daq', 'AQSh', 'Pete Docter', ['Amy Poehler', 'Phyllis Smith', 'Bill Hader'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Coco', 'Coco', 2017, 'Animatsiya', ['Animatsiya', 'Oilaviy', 'Sarguzasht'], 'animation', 8.4, '6+', '105 daq', 'AQSh', 'Lee Unkrich & Adrian Molina', ['Anthony Gonzalez', 'Gael García Bernal', 'Benjamin Bratt'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Soul', 'Soul', 2020, 'Animatsiya', ['Animatsiya', 'Drama', 'Oilaviy'], 'animation', 8.0, '6+', '100 daq', 'AQSh', 'Pete Docter', ['Jamie Foxx', 'Tina Fey', 'Graham Norton'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Toy Story', 'Toy Story', 1995, 'Animatsiya', ['Animatsiya', 'Oilaviy', 'Komediya'], 'animation', 8.3, '0+', '81 daq', 'AQSh', 'John Lasseter', ['Tom Hanks', 'Tim Allen', 'Don Rickles'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Finding Nemo', 'Finding Nemo', 2003, 'Animatsiya', ['Animatsiya', 'Sarguzasht', 'Oilaviy'], 'animation', 8.2, '0+', '100 daq', 'AQSh', 'Andrew Stanton', ['Albert Brooks', 'Ellen DeGeneres', 'Alexander Gould'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Zootopia', 'Zootopia', 2016, 'Animatsiya', ['Animatsiya', 'Komediya', 'Oilaviy'], 'animation', 8.0, '6+', '108 daq', 'AQSh', 'Byron Howard & Rich Moore', ['Ginnifer Goodwin', 'Jason Bateman', 'Idris Elba'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Kung Fu Panda', 'Kung Fu Panda', 2008, 'Animatsiya', ['Animatsiya', 'Komediya', 'Jangari'], 'animation', 7.6, '6+', '92 daq', 'AQSh', 'Mark Osborne & John Stevenson', ['Jack Black', 'Dustin Hoffman', 'Angelina Jolie'], "O'zbekcha / Inglizcha", false, false, false],
+        ['How to Train Your Dragon', 'How to Train Your Dragon', 2010, 'Animatsiya', ['Animatsiya', 'Sarguzasht', 'Oilaviy'], 'animation', 8.1, '6+', '98 daq', 'AQSh', 'Dean DeBlois & Chris Sanders', ['Jay Baruchel', 'Gerard Butler', 'America Ferrera'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Shrek', 'Shrek', 2001, 'Animatsiya', ['Animatsiya', 'Komediya', 'Oilaviy'], 'animation', 7.9, '6+', '90 daq', 'AQSh', 'Andrew Adamson & Vicky Jenson', ['Mike Myers', 'Eddie Murphy', 'Cameron Diaz'], "O'zbekcha / Inglizcha", false, false, false],
+        ['WALL-E', 'WALL-E', 2008, 'Animatsiya', ['Animatsiya', 'Fantastika', 'Oilaviy'], 'animation', 8.4, '0+', '98 daq', 'AQSh', 'Andrew Stanton', ['Ben Burtt', 'Elissa Knight', 'Jeff Garlin'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Ratatouille', 'Ratatouille', 2007, 'Animatsiya', ['Animatsiya', 'Komediya', 'Oilaviy'], 'animation', 8.1, '0+', '111 daq', 'AQSh', 'Brad Bird', ['Patton Oswalt', 'Lou Romano', 'Ian Holm'], "O'zbekcha / Inglizcha", false, false, false],
+
+        // --- ADDITIONAL MOVIES, SERIES, ANIMATIONS, DOCUMENTARIES & UZBEK TITLES (36 entries => 102 total) ---
+        ['Baron', 'Baron', 2016, 'Jangari', ['Jangari', 'Triller', 'Drama'], 'movie', 7.8, '16+', '135 daq', "O'zbekiston", 'Rustam Sagdiyev', ['Farhod Mahmudov', 'Ulug‘bek Qodirov', 'Javohir Zokirov'], "O'zbekcha", false, true, false],
+        ['Alpomish', 'Alpomish', 2000, 'Sarguzasht', ['Sarguzasht', 'Drama', 'Jangari'], 'movie', 7.7, '12+', '118 daq', "O'zbekiston", 'Hakim Fayziyev', ['Ilhom Berdiyev', 'Dilnoza Kubayeva', 'Ravshan Jo‘rayev'], "O'zbekcha", false, false, false],
+        ['Sotqin', 'Sotqin', 2015, 'Drama', ['Drama', 'Triller'], 'movie', 7.4, '16+', '104 daq', "O'zbekiston", 'Rustam Sagdiyev', ['Matyoqub Matchonov', 'Alisher Uzoqov', 'Shahzoda Matchonova'], "O'zbekcha", false, false, true],
+        ['Vatan', 'Vatan', 2006, 'Drama', ['Drama', 'Sarguzasht'], 'movie', 7.6, '12+', '112 daq', "O'zbekiston", 'Zulfiqor Musoqov', ['Bobur Yo‘ldoshev', 'Ra’no Shodiyeva', 'Farhod Abdullayev'], "O'zbekcha", false, false, false],
+        ['Kelgindi kuyov', 'Kelgindi kuyov', 2005, 'Komediya', ['Komediya', 'Romantik', 'Oilaviy'], 'movie', 7.5, '6+', '96 daq', "O'zbekiston", 'Bahrom Yoqubov', ['Adiz Rajabov', 'Gulchehra Eshanqulova', 'Husan Musaboyev'], "O'zbekcha", false, false, false],
+        ['Shaytanat', 'Shaytanat', 1998, 'Triller', ['Triller', 'Drama'], 'series', 8.9, '18+', '2 fasl', "O'zbekiston", 'Yodgor Sa’diyev', ['Yodgor Sa’diyev', 'Murod Rajabov', 'Karim Mirhodiyev'], "O'zbekcha", false, true, false, 2, 20],
+        ['Ipak yo‘li sirlari', 'Ipak yo‘li sirlari', 2023, 'Hujjatli', ['Hujjatli', 'Sarguzasht'], 'movie', 8.2, '12+', '94 daq', "O'zbekiston", 'Nodirbek Sattorov', ['Tarixiy arxiv kadrlar', 'Samarqand ekspeditsiyasi'], "O'zbekcha", false, false, true],
+        ['Registon: Asrlar sadosi', 'Registon: Asrlar sadosi', 2024, 'Hujjatli', ['Hujjatli', 'Drama'], 'movie', 8.4, '6+', '88 daq', "O'zbekiston", 'Dilshod Karimov', ['Me’moriy tadqiqotchilar', 'Badiiy jamoa'], "O'zbekcha", false, false, true],
+        ['Toshkent bahori', 'Toshkent bahori', 2024, 'Romantik', ['Romantik', 'Drama'], 'movie', 7.6, '12+', '108 daq', "O'zbekiston", 'Azizbek Normurodov', ['Madina Muxtorova', 'Shohrux Hamdamov'], "O'zbekcha", false, false, true],
+        ['Sehrli vodiy', 'Sehrli vodiy', 2023, 'Animatsiya', ['Animatsiya', 'Oilaviy', 'Sarguzasht'], 'animation', 7.9, '0+', '82 daq', "O'zbekiston", 'Jamshid Sobirov', ['O‘zbek dublyaj ansambli'], "O'zbekcha", false, false, true],
+        ['Madagascar', 'Madagascar', 2005, 'Animatsiya', ['Animatsiya', 'Komediya', 'Oilaviy'], 'animation', 6.9, '6+', '86 daq', 'AQSh', 'Eric Darnell & Tom McGrath', ['Ben Stiller', 'Chris Rock', 'David Schwimmer'], "O'zbekcha / Inglizcha", false, false, false],
+        ['The Lion King', 'The Lion King', 1994, 'Animatsiya', ['Animatsiya', 'Drama', 'Oilaviy'], 'animation', 8.5, '0+', '88 daq', 'AQSh', 'Roger Allers & Rob Minkoff', ['Matthew Broderick', 'Jeremy Irons', 'James Earl Jones'], "O'zbekcha / Inglizcha", false, true, false],
+        ['Frozen', 'Frozen', 2013, 'Animatsiya', ['Animatsiya', 'Oilaviy', 'Sarguzasht'], 'animation', 7.4, '6+', '102 daq', 'AQSh', 'Chris Buck & Jennifer Lee', ['Kristen Bell', 'Idina Menzel', 'Josh Gad'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Toy Story 3', 'Toy Story 3', 2010, 'Animatsiya', ['Animatsiya', 'Oilaviy', 'Komediya'], 'animation', 8.3, '0+', '103 daq', 'AQSh', 'Lee Unkrich', ['Tom Hanks', 'Tim Allen', 'Joan Cusack'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Spirited Away', 'Sen to Chihiro no Kamikakushi', 2001, 'Animatsiya', ['Animatsiya', 'Fantastika', 'Sarguzasht'], 'animation', 8.6, '6+', '125 daq', 'Yaponiya', 'Hayao Miyazaki', ['Rumi Hiiragi', 'Miyu Irino', 'Mari Natsuki'], "O'zbekcha / Yaponcha", false, true, false],
+        ['Your Name', 'Kimi no Na wa', 2016, 'Animatsiya', ['Animatsiya', 'Romantik', 'Fantastika'], 'animation', 8.4, '12+', '107 daq', 'Yaponiya', 'Makoto Shinkai', ['Ryunosuke Kamiki', 'Mone Kamishiraishi'], "O'zbekcha / Yaponcha", false, false, false],
+        ['Parasite', 'Gisaengchung', 2019, 'Triller', ['Triller', 'Drama', 'Komediya'], 'movie', 8.5, '16+', '132 daq', 'Janubiy Koreya', 'Bong Joon-ho', ['Song Kang-ho', 'Lee Sun-kyun', 'Cho Yeo-jeong'], "O'zbekcha / Koreyscha", false, true, false],
+        ['Whiplash', 'Whiplash', 2014, 'Drama', ['Drama'], 'movie', 8.5, '16+', '107 daq', 'AQSh', 'Damien Chazelle', ['Miles Teller', 'J. K. Simmons', 'Paul Reiser'], "O'zbekcha / Inglizcha", false, false, false],
+        ['The Prestige', 'The Prestige', 2006, 'Triller', ['Triller', 'Drama', 'Fantastika'], 'movie', 8.5, '13+', '130 daq', 'Buyuk Britaniya', 'Christopher Nolan', ['Christian Bale', 'Hugh Jackman', 'Scarlett Johansson'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Blade Runner 2049', 'Blade Runner 2049', 2017, 'Fantastika', ['Fantastika', 'Triller', 'Drama'], 'movie', 8.0, '16+', '164 daq', 'AQSh', 'Denis Villeneuve', ['Ryan Gosling', 'Harrison Ford', 'Ana de Armas'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Arrival', 'Arrival', 2016, 'Fantastika', ['Fantastika', 'Drama', 'Triller'], 'movie', 7.9, '13+', '116 daq', 'AQSh', 'Denis Villeneuve', ['Amy Adams', 'Jeremy Renner', 'Forest Whitaker'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Mad Max: Fury Road', 'Mad Max: Fury Road', 2015, 'Jangari', ['Jangari', 'Sarguzasht', 'Fantastika'], 'movie', 8.1, '16+', '120 daq', 'Avstraliya', 'George Miller', ['Tom Hardy', 'Charlize Theron', 'Nicholas Hoult'], "O'zbekcha / Inglizcha", false, true, false],
+        ['The Social Network', 'The Social Network', 2010, 'Drama', ['Drama'], 'movie', 7.8, '13+', '120 daq', 'AQSh', 'David Fincher', ['Jesse Eisenberg', 'Andrew Garfield', 'Justin Timberlake'], "O'zbekcha / Inglizcha", false, false, false],
+        ['La La Land', 'La La Land', 2016, 'Romantik', ['Romantik', 'Drama', 'Komediya'], 'movie', 8.0, '12+', '128 daq', 'AQSh', 'Damien Chazelle', ['Ryan Gosling', 'Emma Stone', 'John Legend'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Pride and Prejudice', 'Pride & Prejudice', 2005, 'Romantik', ['Romantik', 'Drama'], 'movie', 7.8, '6+', '129 daq', 'Buyuk Britaniya', 'Joe Wright', ['Keira Knightley', 'Matthew Macfadyen', 'Brenda Blethyn'], "O'zbekcha / Inglizcha", false, false, false],
+        ['The Notebook', 'The Notebook', 2004, 'Romantik', ['Romantik', 'Drama'], 'movie', 7.8, '13+', '123 daq', 'AQSh', 'Nick Cassavetes', ['Ryan Gosling', 'Rachel McAdams', 'James Garner'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Get Out', 'Get Out', 2017, "Qo'rqinchli", ["Qo'rqinchli", 'Triller'], 'movie', 7.8, '16+', '104 daq', 'AQSh', 'Jordan Peele', ['Daniel Kaluuya', 'Allison Williams', 'Bradley Whitford'], "O'zbekcha / Inglizcha", false, false, false],
+        ['A Quiet Place', 'A Quiet Place', 2018, "Qo'rqinchli", ["Qo'rqinchli", 'Drama', 'Triller'], 'movie', 7.5, '16+', '90 daq', 'AQSh', 'John Krasinski', ['Emily Blunt', 'John Krasinski', 'Millicent Simmonds'], "O'zbekcha / Inglizcha", false, false, false],
+        ['The Conjuring', 'The Conjuring', 2013, "Qo'rqinchli", ["Qo'rqinchli", 'Triller'], 'movie', 7.5, '18+', '112 daq', 'AQSh', 'James Wan', ['Vera Farmiga', 'Patrick Wilson', 'Lili Taylor'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Superbad', 'Superbad', 2007, 'Komediya', ['Komediya'], 'movie', 7.6, '18+', '113 daq', 'AQSh', 'Greg Mottola', ['Jonah Hill', 'Michael Cera', 'Christopher Mintz-Plasse'], "O'zbekcha / Inglizcha", false, false, false],
+        ['The Grand Budapest Hotel', 'The Grand Budapest Hotel', 2014, 'Komediya', ['Komediya', 'Sarguzasht', 'Drama'], 'movie', 8.1, '16+', '99 daq', 'AQSh', 'Wes Anderson', ['Ralph Fiennes', 'Tony Revolori', 'Saoirse Ronan'], "O'zbekcha / Inglizcha", false, false, false],
+        ['Planet Earth II', 'Planet Earth II', 2016, 'Hujjatli', ['Hujjatli', 'Sarguzasht', 'Oilaviy'], 'series', 9.5, '0+', '1 fasl', 'Buyuk Britaniya', 'David Attenborough', ['David Attenborough'], "O'zbekcha / Inglizcha", false, false, false, 1, 6],
+        ['Chernobyl', 'Chernobyl', 2019, 'Drama', ['Drama', 'Triller', 'Hujjatli'], 'series', 9.3, '18+', '1 fasl', 'AQSh / Buyuk Britaniya', 'Johan Renck', ['Jared Harris', 'Stellan Skarsgård', 'Emily Watson'], "O'zbekcha / Inglizcha", false, true, false, 1, 5],
+        ['Fargo', 'Fargo', 2014, 'Triller', ['Triller', 'Drama', 'Komediya'], 'series', 8.9, '18+', '5 fasl', 'AQSh', 'Noah Hawley', ['Billy Bob Thornton', 'Martin Freeman', 'Allison Tolman'], "O'zbekcha / Inglizcha", false, false, false, 5, 51],
+        ['Succession', 'Succession', 2018, 'Drama', ['Drama', 'Komediya'], 'series', 8.9, '18+', '4 fasl', 'AQSh', 'Jesse Armstrong', ['Jeremy Strong', 'Brian Cox', 'Sarah Snook'], "O'zbekcha / Inglizcha", false, false, false, 4, 39],
+        ['Severance', 'Severance', 2022, 'Fantastika', ['Fantastika', 'Triller', 'Drama'], 'series', 8.7, '16+', '2 fasl', 'AQSh', 'Dan Erickson', ['Adam Scott', 'Britt Lower', 'John Turturro'], "O'zbekcha / Inglizcha", false, true, true, 2, 19]
+      ];
+
+      /**
+       * Hydrate raw rows into structured objects with posters, backdrops,
+       * trailers, and TV series season/episode metadata.
+       */
+      const CATALOG = RAW_CATALOG_ITEMS.map((item, idx) => {
+        const [
+          title,
+          originalTitle,
+          year,
+          genre,
+          genres,
+          type,
+          rating,
+          ageRating,
+          duration,
+          country,
+          director,
+          cast,
+          language,
+          featured,
+          trending,
+          newRelease,
+          seasonsCount = 0,
+          episodesCount = 0
+        ] = item;
+
+        const id = `kx-${String(idx + 1).padStart(3, '0')}`;
+        const poster = createCinemaArtwork(title, `${year} • ${genre}`, genre, false);
+        const backdrop = createCinemaArtwork(title, `${originalTitle} (${year}) • ${country}`, genre, true);
+        const trailerUrl = SAMPLE_VIDEO_STREAMS[idx % SAMPLE_VIDEO_STREAMS.length];
+
+        const description =
+          type === 'series'
+            ? `"${title}" (${originalTitle}) — ${country} ishlab chiqargan ${year}-yilgi serial. Rejissyor ${director} rahbarligida suratga olingan ushbu loyiha keskin syujet burilishlari va kuchli aktyorlik ijrosi bilan ajralib turadi.`
+            : `"${title}" (${originalTitle}) — ${country} kinematografiyasining ${year}-yilgi ${genre.toLowerCase()} janridagi asari. Rejissyor ${director} boshchiligida yaratilgan film tomoshabinga unutilmas atmosfera taqdim etadi.`;
+
+        const entry = {
+          id,
+          title,
+          originalTitle,
+          description,
+          poster,
+          backdrop,
+          year,
+          genre,
+          genres,
+          type,
+          rating,
+          ageRating,
+          duration,
+          country,
+          director,
+          cast,
+          language,
+          featured,
+          trending,
+          newRelease,
+          trailerUrl
+        };
+
+        if (type === 'series') {
+          const sNum = seasonsCount || 2;
+          const ePerS = Math.max(4, Math.min(8, Math.round((episodesCount || 12) / sNum)));
+          entry.seasons = sNum;
+          entry.episodesCount = episodesCount || sNum * ePerS;
+          entry.seasonList = buildSeriesSeasons(title, genre, sNum, ePerS);
+        }
+
+        return entry;
+      });
+
+      // Application State
+      const state = {
+        lang: localStorage.getItem(STORAGE_KEYS.LANG) || 'uz',
+        favorites: safeLoadJson(STORAGE_KEYS.FAVORITES, ['kx-001', 'kx-007', 'kx-031', 'kx-055']),
+        history: safeLoadJson(STORAGE_KEYS.HISTORY, {}),
+        searchHistory: safeLoadJson(STORAGE_KEYS.SEARCH_HISTORY, ['Inception', 'Breaking Bad', 'Arcane', 'Dune']),
+        profiles: safeLoadJson(STORAGE_KEYS.PROFILES, [
+          { id: 'p-1', name: 'Azizbek', avatarText: 'A', color: '#E50914', isKids: false },
+          { id: 'p-2', name: 'Madina', avatarText: 'M', color: '#0077B6', isKids: false },
+          { id: 'p-3', name: 'Bolalar (Demo)', avatarText: 'B', color: '#2A9D8F', isKids: true }
+        ]),
+        activeProfileId: localStorage.getItem(STORAGE_KEYS.ACTIVE_PROFILE_ID) || 'p-1',
+        plan: localStorage.getItem(STORAGE_KEYS.PLAN) || 'premium',
+        heroIndex: 0,
+        heroTimer: null,
+        activeNav: 'home',
+        filters: {
+          type: 'all',
+          genre: 'all',
+          year: 'all',
+          rating: 'all',
+          country: 'all',
+          language: 'all',
+          age: 'all',
+          duration: 'all',
+          sort: 'popular'
+        },
+        player: {
+          itemId: null,
+          season: 1,
+          episode: 1,
+          subtitlesOn: true
+        }
+      };
+
+      function safeLoadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveState(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          console.warn('localStorage write error:', err);
+        }
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateX(20px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2800);
+      }
+
+      function getTypeLabel(type) {
+        if (type === 'series') return 'SERIAL';
+        if (type === 'animation') return 'ANIMATSIYA';
+        return 'FILM';
+      }
+
+      function getActiveProfile() {
+        return state.profiles.find((p) => p.id === state.activeProfileId) || state.profiles[0];
+      }
+
+      /* ========================================================================
+         NAVIGATION, LANGUAGE & DROPDOWN
+         ======================================================================== */
+      const NAV_ITEMS = [
+        { id: 'home', key: 'navHome', href: '#top' },
+        { id: 'movies', key: 'navMovies', href: '#filterSection' },
+        { id: 'series', key: 'navSeries', href: '#filterSection' },
+        { id: 'genres', key: 'navGenres', href: '#carousel-Fantastika' },
+        { id: 'new', key: 'navNew', href: "#carousel-Yangi qo'shilganlar" },
+        { id: 'popular', key: 'navPopular', href: '#carousel-Eng mashhur filmlar' },
+        { id: 'mylist', key: 'navMyList', href: '#myListSection' }
+      ];
+
+      function renderNavigation() {
+        const dict = UI_TRANSLATIONS[state.lang] || UI_TRANSLATIONS.uz;
+        const desktopNav = document.getElementById('desktopNav');
+        const mobileNavLinks = document.getElementById('mobileNavLinks');
+
+        const buildLinks = (cls) =>
+          NAV_ITEMS.map(
+            (item) => `<a href="${item.href}" class="${cls} ${state.activeNav === item.id ? 'active' : ''}" data-nav-id="${item.id}">${dict[item.key]}</a>`
+          ).join('');
+
+        desktopNav.innerHTML = buildLinks('nav-link');
+        mobileNavLinks.innerHTML = buildLinks('mobile-nav-link');
+
+        document.querySelectorAll('[data-nav-id]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            const navId = el.getAttribute('data-nav-id');
+            state.activeNav = navId;
+            renderNavigation();
+            closeMobileDrawer();
+
+            if (navId === 'movies') {
+              e.preventDefault();
+              state.filters.type = 'movie';
+              syncFilterInputs();
+              renderFilteredResults();
+              document.getElementById('filterSection').scrollIntoView({ behavior: 'smooth' });
+            } else if (navId === 'series') {
+              e.preventDefault();
+              state.filters.type = 'series';
+              syncFilterInputs();
+              renderFilteredResults();
+              document.getElementById('filterSection').scrollIntoView({ behavior: 'smooth' });
+            } else if (navId === 'home') {
+              state.filters.type = 'all';
+              syncFilterInputs();
+              renderFilteredResults();
+            }
+          });
+        });
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        localStorage.setItem(STORAGE_KEYS.LANG, lang);
+        const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.uz;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+
+        document.querySelectorAll('.lang-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        renderNavigation();
+        renderHeroSlide(state.heroIndex);
+        populateFilterOptions();
+        renderProfilesSection();
+        renderPlansSection();
+      }
+
+      function openMobileDrawer() {
+        document.getElementById('mobileDrawer').classList.add('open');
+        document.getElementById('mobileDrawerBackdrop').classList.add('open');
+      }
+
+      function closeMobileDrawer() {
+        document.getElementById('mobileDrawer').classList.remove('open');
+        document.getElementById('mobileDrawerBackdrop').classList.remove('open');
+      }
+
+      /* ========================================================================
+         HERO SLIDER
+         ======================================================================== */
+      function getFeaturedItems() {
+        const list = CATALOG.filter((item) => item.featured);
+        return list.length ? list : CATALOG.slice(0, 6);
+      }
+
+      function renderHeroSlide(index) {
+        const featured = getFeaturedItems();
+        state.heroIndex = ((index % featured.length) + featured.length) % featured.length;
+        const item = featured[state.heroIndex];
+
+        const backdropImg = document.getElementById('heroBackdropImg');
+        backdropImg.classList.add('fade-out');
+        setTimeout(() => {
+          backdropImg.src = item.backdrop;
+          backdropImg.alt = `${item.title} kadr tasviri`;
+          backdropImg.classList.remove('fade-out');
+        }, 160);
+
+        document.getElementById('heroTypeBadge').textContent = getTypeLabel(item.type);
+        document.getElementById('heroRatingBadge').textContent = `Namuna reyting: IMDb ${item.rating.toFixed(1)}`;
+        document.getElementById('heroAgeBadge').textContent = item.ageRating;
+        document.getElementById('heroTitle').textContent = item.title;
+        document.getElementById('heroOriginalSub').textContent = `Original: ${item.originalTitle} • ${item.year}`;
+        document.getElementById('heroMetaRow').innerHTML = `
+          <span>${item.genre}</span>
+          <span class="meta-sep">•</span>
+          <span>${item.duration}</span>
+          <span class="meta-sep">•</span>
+          <span>${item.country}</span>
+          <span class="meta-sep">•</span>
+          <span>${item.language}</span>
+        `;
+        document.getElementById('heroDescription').textContent = item.description;
+
+        const dict = UI_TRANSLATIONS[state.lang] || UI_TRANSLATIONS.uz;
+        const isFav = state.favorites.includes(item.id);
+        const favBtn = document.getElementById('heroFavBtn');
+        favBtn.classList.toggle('saved', isFav);
+        document.getElementById('heroFavIcon').textContent = isFav ? '✓' : '＋';
+        document.getElementById('heroFavLabel').textContent = isFav ? dict.inMyList : dict.addToList;
+
+        document.getElementById('heroPlayBtn').onclick = () => openVideoPlayer(item.id, 1, 1);
+        document.getElementById('heroDetailsBtn').onclick = () => openDetailsModal(item.id);
+        favBtn.onclick = () => toggleFavorite(item.id);
+
+        const dotsWrap = document.getElementById('heroDots');
+        dotsWrap.innerHTML = featured
+          .map((_, idx) => `<button type="button" class="hero-dot ${idx === state.heroIndex ? 'active' : ''}" aria-label="Slayd ${idx + 1}" data-hero-idx="${idx}"></button>`)
+          .join('');
+
+        dotsWrap.querySelectorAll('.hero-dot').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            renderHeroSlide(Number(dot.getAttribute('data-hero-idx')));
+            restartHeroAutoplay();
+          });
+        });
+      }
+
+      function restartHeroAutoplay() {
+        if (state.heroTimer) clearInterval(state.heroTimer);
+        state.heroTimer = setInterval(() => {
+          renderHeroSlide(state.heroIndex + 1);
+        }, 6500);
+      }
+
+      /* ========================================================================
+         MOVIE CARDS & 18 HOMEPAGE SECTIONS
+         ======================================================================== */
+      function createMovieCardElement(item, options = {}) {
+        const card = document.createElement('article');
+        card.className = 'movie-card';
+        card.tabIndex = 0;
+
+        const isFav = state.favorites.includes(item.id);
+        const historyEntry = state.history[item.id];
+        const progressPct = historyEntry && historyEntry.durationSec
+          ? Math.min(100, Math.round((historyEntry.currentSec / historyEntry.durationSec) * 100))
+          : 0;
+
+        card.innerHTML = `
+          <div class="poster-box">
+            <img src="${item.poster}" alt="${item.title} posteri" class="poster-img" loading="lazy" />
+            <span class="card-type-chip">${getTypeLabel(item.type)}</span>
+            <span class="card-rating-chip">★ ${item.rating.toFixed(1)}</span>
+            <div class="card-hover-panel">
+              <div class="card-quick-actions">
+                <button type="button" class="card-action-btn play" title="Tomosha qilish" aria-label="${item.title} tomosha qilish">▶</button>
+                <button type="button" class="card-action-btn fav ${isFav ? 'saved' : ''}" title="Mening ro'yxatim" aria-label="${item.title} sevimlilarga qo'shish">${isFav ? '✓' : '＋'}</button>
+                <button type="button" class="card-action-btn info" title="Batafsil ma'lumot" aria-label="${item.title} batafsil ma'lumot">ⓘ</button>
+              </div>
+              <div class="card-hover-sub">
+                <div><strong>${item.year}</strong> • ${item.duration}</div>
+                <div style="margin-top:2px;color:#B3B3B3;">Namuna reyting: ${item.rating.toFixed(1)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" title="${item.title}">${item.title}</h3>
+            <div class="card-meta-line">
+              <span>${item.year}</span>
+              <span class="card-genre-truncate">${item.genre}</span>
+            </div>
+            ${options.showProgress ? `
+              <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+              <div style="font-size:0.7rem;color:var(--text-secondary);margin-top:4px;">Ko'rildi: ${progressPct}%</div>
+              <button type="button" class="cw-remove-btn">Tarixdan o'chirish</button>
+            ` : ''}
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          openDetailsModal(item.id);
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') openDetailsModal(item.id);
+        });
+
+        card.querySelector('.card-action-btn.play').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const startSec = historyEntry ? historyEntry.currentSec : 0;
+          openVideoPlayer(item.id, historyEntry?.season || 1, historyEntry?.episode || 1, startSec);
+        });
+
+        card.querySelector('.card-action-btn.fav').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleFavorite(item.id);
+        });
+
+        card.querySelector('.card-action-btn.info').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openDetailsModal(item.id);
+        });
+
+        const removeBtn = card.querySelector('.cw-remove-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            delete state.history[item.id];
+            saveState(STORAGE_KEYS.HISTORY, state.history);
+            renderContinueWatching();
+            updateDropdownCounts();
+            showToast(`"${item.title}" ko'rish tarixidan o'chirildi.`);
+          });
+        }
+
+        return card;
+      }
+
+      function getHomepageSections() {
+        return [
+          {
+            title: 'Siz uchun tavsiya etiladi',
+            items: CATALOG.filter((i) => i.rating >= 8.3).slice(0, 18)
+          },
+          {
+            title: 'Eng mashhur filmlar',
+            items: CATALOG.filter((i) => i.type === 'movie' && (i.trending || i.rating >= 8.0)).slice(0, 18)
+          },
+          {
+            title: 'Eng mashhur seriallar',
+            items: CATALOG.filter((i) => i.type === 'series').sort((a, b) => b.rating - a.rating).slice(0, 18)
+          },
+          {
+            title: "Yangi qo'shilganlar",
+            items: CATALOG.filter((i) => i.newRelease || i.year >= 2023).slice(0, 18)
+          },
+          {
+            title: 'Trenddagi filmlar',
+            items: CATALOG.filter((i) => i.type === 'movie' && i.trending).slice(0, 16)
+          },
+          {
+            title: 'Trenddagi seriallar',
+            items: CATALOG.filter((i) => i.type === 'series' && i.trending).slice(0, 16)
+          },
+          {
+            title: 'Jangari filmlar',
+            items: CATALOG.filter((i) => i.genres.includes('Jangari'))
+          },
+          {
+            title: 'Fantastika',
+            items: CATALOG.filter((i) => i.genres.includes('Fantastika'))
+          },
+          {
+            title: 'Drama',
+            items: CATALOG.filter((i) => i.genres.includes('Drama')).slice(0, 20)
+          },
+          {
+            title: 'Komediya',
+            items: CATALOG.filter((i) => i.genres.includes('Komediya'))
+          },
+          {
+            title: "Qo'rqinchli filmlar",
+            items: CATALOG.filter((i) => i.genres.includes("Qo'rqinchli"))
+          },
+          {
+            title: 'Triller',
+            items: CATALOG.filter((i) => i.genres.includes('Triller')).slice(0, 18)
+          },
+          {
+            title: 'Romantik filmlar',
+            items: CATALOG.filter((i) => i.genres.includes('Romantik'))
+          },
+          {
+            title: 'Sarguzasht',
+            items: CATALOG.filter((i) => i.genres.includes('Sarguzasht')).slice(0, 18)
+          },
+          {
+            title: 'Animatsiya',
+            items: CATALOG.filter((i) => i.type === 'animation' || i.genres.includes('Animatsiya'))
+          },
+          {
+            title: 'Hujjatli filmlar',
+            items: CATALOG.filter((i) => i.genres.includes('Hujjatli'))
+          },
+          {
+            title: 'Oilaviy filmlar',
+            items: CATALOG.filter((i) => i.genres.includes('Oilaviy'))
+          },
+          {
+            title: "O'zbek tilidagi kontent",
+            items: CATALOG.filter((i) => i.country === "O'zbekiston" || i.language.includes("O'zbekcha")).slice(0, 20)
+          }
+        ];
+      }
+
+      function renderHomepageCarousels() {
+        const container = document.getElementById('carouselsContainer');
+        container.innerHTML = '';
+        const sections = getHomepageSections();
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+
+        sections.forEach((sec, idx) => {
+          if (!sec.items.length) return;
+          const trackId = `track-${idx}`;
+          const sectionEl = document.createElement('section');
+          sectionEl.id = `carousel-${sec.title}`;
+          sectionEl.className = 'carousel-section is-visible';
+
+          sectionEl.innerHTML = `
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <h2 class="section-title">${sec.title}</h2>
+                <span class="section-count">${sec.items.length} ta</span>
+              </div>
+              <div class="carousel-controls">
+                <button type="button" class="carousel-nav-btn" data-scroll-target="${trackId}" data-dir="-1" aria-label="${sec.title} chapga">❮</button>
+                <button type="button" class="carousel-nav-btn" data-scroll-target="${trackId}" data-dir="1" aria-label="${sec.title} o'ngga">❯</button>
+              </div>
+            </div>
+            <div id="${trackId}" class="carousel-track"></div>
+          `;
+
+          const trackEl = sectionEl.querySelector(`#${trackId}`);
+          sec.items.forEach((item) => {
+            trackEl.appendChild(createMovieCardElement(item));
+          });
+
+          container.appendChild(sectionEl);
+          observer.observe(sectionEl);
+        });
+
+        bindCarouselScrollButtons();
+      }
+
+      function bindCarouselScrollButtons() {
+        document.querySelectorAll('.carousel-nav-btn').forEach((btn) => {
+          btn.onclick = () => {
+            const targetId = btn.getAttribute('data-scroll-target');
+            const dir = Number(btn.getAttribute('data-dir') || 1);
+            const track = document.getElementById(targetId);
+            if (!track) return;
+            const amount = Math.max(280, Math.round(track.clientWidth * 0.78)) * dir;
+            track.scrollBy({ left: amount, behavior: 'smooth' });
+          };
+        });
+      }
+
+      /* ========================================================================
+         CONTINUE WATCHING & FAVORITES (MY LIST)
+         ======================================================================== */
+      function renderContinueWatching() {
+        const section = document.getElementById('continueWatchingSection');
+        const track = document.getElementById('continueWatchingTrack');
+        const entries = Object.values(state.history)
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+          .map((h) => CATALOG.find((c) => c.id === h.itemId))
+          .filter(Boolean);
+
+        document.getElementById('continueCountBadge').textContent = entries.length ? `${entries.length} ta` : '';
+
+        if (!entries.length) {
+          section.style.display = 'none';
+          return;
+        }
+
+        section.style.display = 'block';
+        section.classList.add('is-visible');
+        track.innerHTML = '';
+        entries.forEach((item) => {
+          track.appendChild(createMovieCardElement(item, { showProgress: true }));
+        });
+      }
+
+      function toggleFavorite(itemId) {
+        const item = CATALOG.find((c) => c.id === itemId);
+        if (!item) return;
+
+        const exists = state.favorites.includes(itemId);
+        if (exists) {
+          state.favorites = state.favorites.filter((id) => id !== itemId);
+          showToast(`"${item.title}" Mening ro'yxatimdan o'chirildi.`);
+        } else {
+          state.favorites.unshift(itemId);
+          showToast(`"${item.title}" Mening ro'yxatiga qo'shildi.`);
+        }
+
+        saveState(STORAGE_KEYS.FAVORITES, state.favorites);
+        renderMyListSection();
+        updateDropdownCounts();
+        renderHeroSlide(state.heroIndex);
+      }
+
+      function renderMyListSection() {
+        const grid = document.getElementById('myListGrid');
+        const countEl = document.getElementById('myListHeadingCount');
+        const items = state.favorites.map((id) => CATALOG.find((c) => c.id === id)).filter(Boolean);
+
+        countEl.textContent = items.length;
+        grid.innerHTML = '';
+
+        if (!items.length) {
+          grid.innerHTML = `<p style="color:var(--text-secondary);font-size:0.9rem;grid-column:1/-1;">Mening ro'yxatingiz hozircha bo'sh. Istalgan film yoki serial kartasidagi ＋ tugmasi orqali qo'shishingiz mumkin.</p>`;
+          return;
+        }
+
+        items.forEach((item) => grid.appendChild(createMovieCardElement(item)));
+      }
+
+      function updateDropdownCounts() {
+        document.getElementById('ddFavCount').textContent = state.favorites.length;
+        document.getElementById('ddHistoryCount').textContent = Object.keys(state.history).length;
+      }
+
+      /* ========================================================================
+         ADVANCED FILTERS & SORTING
+         ======================================================================== */
+      function populateFilterOptions() {
+        const setSelect = (id, options) => {
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          const prevVal = sel.value;
+          sel.innerHTML = options.map(([val, label]) => `<option value="${val}">${label}</option>`).join('');
+          if ([...sel.options].some((o) => o.value === prevVal)) sel.value = prevVal;
+        };
+
+        const years = [...new Set(CATALOG.map((c) => c.year))].sort((a, b) => b - a);
+        const countries = [...new Set(CATALOG.map((c) => c.country))].sort();
+        const genres = ['Jangari', 'Fantastika', 'Drama', 'Komediya', "Qo'rqinchli", 'Triller', 'Romantik', 'Sarguzasht', 'Animatsiya', 'Hujjatli', 'Oilaviy'];
+
+        setSelect('filterType', [
+          ['all', 'Barcha turlar (102)'],
+          ['movie', 'Filmlar'],
+          ['series', 'Seriallar'],
+          ['animation', 'Animatsiya']
+        ]);
+        setSelect('filterGenre', [['all', 'Barcha janrlar'], ...genres.map((g) => [g, g])]);
+        setSelect('filterYear', [['all', 'Barcha yillar'], ...years.map((y) => [String(y), String(y)])]);
+        setSelect('filterRating', [
+          ['all', 'Namuna reyting (Barchasi)'],
+          ['9.0', '9.0+ (Namuna)'],
+          ['8.5', '8.5+ (Namuna)'],
+          ['8.0', '8.0+ (Namuna)'],
+          ['7.5', '7.5+ (Namuna)']
+        ]);
+        setSelect('filterCountry', [['all', 'Barcha davlatlar'], ...countries.map((c) => [c, c])]);
+        setSelect('filterLanguage', [
+          ['all', 'Barcha tillar'],
+          ["O'zbekcha", "O'zbekcha"],
+          ['Inglizcha', 'Inglizcha']
+        ]);
+        setSelect('filterAge', [
+          ['all', 'Yosh chegarasi (Barchasi)'],
+          ['0+', '0+'],
+          ['6+', '6+'],
+          ['13+', '13+'],
+          ['16+', '16+'],
+          ['18+', '18+']
+        ]);
+        setSelect('filterDuration', [
+          ['all', 'Davomiylik (Barchasi)'],
+          ['short', '110 daqiqagacha / Qisqa'],
+          ['medium', '110 – 155 daqiqa'],
+          ['long', '155 daqiqadan uzun / Ko‘p faslli']
+        ]);
+        setSelect('sortSelect', [
+          ['popular', 'Saralash: Eng mashhur'],
+          ['rating', 'Saralash: Reyting (yuqori)'],
+          ['newest', 'Saralash: Eng yangilari'],
+          ['oldest', 'Saralash: Eng eskilari'],
+          ['alpha', 'Saralash: Alifbo (A–Z)']
+        ]);
+      }
+
+      function syncFilterInputs() {
+        document.getElementById('filterType').value = state.filters.type;
+        document.getElementById('filterGenre').value = state.filters.genre;
+        document.getElementById('filterYear').value = state.filters.year;
+        document.getElementById('filterRating').value = state.filters.rating;
+        document.getElementById('filterCountry').value = state.filters.country;
+        document.getElementById('filterLanguage').value = state.filters.language;
+        document.getElementById('filterAge').value = state.filters.age;
+        document.getElementById('filterDuration').value = state.filters.duration;
+        document.getElementById('sortSelect').value = state.filters.sort;
+      }
+
+      function hasActiveFilters() {
+        const f = state.filters;
+        return (
+          f.type !== 'all' ||
+          f.genre !== 'all' ||
+          f.year !== 'all' ||
+          f.rating !== 'all' ||
+          f.country !== 'all' ||
+          f.language !== 'all' ||
+          f.age !== 'all' ||
+          f.duration !== 'all' ||
+          f.sort !== 'popular'
+        );
+      }
+
+      function parseMinutes(durStr) {
+        const match = String(durStr).match(/(\d+)\s*daq/);
+        return match ? Number(match[1]) : 165;
+      }
+
+      function getFilteredAndSortedCatalog() {
+        const f = state.filters;
+        let list = CATALOG.filter((item) => {
+          if (f.type !== 'all' && item.type !== f.type) return false;
+          if (f.genre !== 'all' && !item.genres.includes(f.genre) && item.genre !== f.genre) return false;
+          if (f.year !== 'all' && String(item.year) !== f.year) return false;
+          if (f.rating !== 'all' && item.rating < Number(f.rating)) return false;
+          if (f.country !== 'all' && item.country !== f.country) return false;
+          if (f.language !== 'all' && !item.language.includes(f.language)) return false;
+          if (f.age !== 'all' && item.ageRating !== f.age) return false;
+          if (f.duration !== 'all') {
+            const mins = parseMinutes(item.duration);
+            if (f.duration === 'short' && mins > 110) return false;
+            if (f.duration === 'medium' && (mins <= 110 || mins > 155)) return false;
+            if (f.duration === 'long' && mins <= 155) return false;
+          }
+          return true;
+        });
+
+        if (f.sort === 'rating') {
+          list.sort((a, b) => b.rating - a.rating);
+        } else if (f.sort === 'newest') {
+          list.sort((a, b) => b.year - a.year);
+        } else if (f.sort === 'oldest') {
+          list.sort((a, b) => a.year - b.year);
+        } else if (f.sort === 'alpha') {
+          list.sort((a, b) => a.title.localeCompare(b.title));
+        } else {
+          list.sort((a, b) => (b.trending ? 1 : 0) - (a.trending ? 1 : 0) || b.rating - a.rating);
+        }
+
+        return list;
+      }
+
+      function renderFilteredResults() {
+        const panel = document.getElementById('filteredResultsPanel');
+        const grid = document.getElementById('filteredResultsGrid');
+        const titleEl = document.getElementById('filteredResultsTitle');
+        const countEl = document.getElementById('filteredResultsCount');
+
+        if (!hasActiveFilters()) {
+          panel.style.display = 'none';
+          return;
+        }
+
+        const results = getFilteredAndSortedCatalog();
+        panel.style.display = 'block';
+        titleEl.textContent = 'Filtrlangan natijalar';
+        countEl.textContent = `${results.length} ta kontent topildi`;
+        grid.innerHTML = '';
+
+        if (!results.length) {
+          grid.innerHTML = `<p style="color:var(--text-secondary);grid-column:1/-1;">Tanlangan parametrlarga mos kontent topilmadi. Filtrlarni tozalab qayta urinib ko'ring.</p>`;
+          return;
+        }
+
+        results.forEach((item) => grid.appendChild(createMovieCardElement(item)));
+      }
+
+      /* ========================================================================
+         FULL-SCREEN SEARCH SYSTEM
+         ======================================================================== */
+      function openSearchOverlay() {
+        document.getElementById('searchOverlay').classList.add('open');
+        document.body.classList.add('modal-open');
+        renderRecentSearches();
+        performSearch(document.getElementById('searchInput').value);
+        setTimeout(() => document.getElementById('searchInput').focus(), 60);
+      }
+
+      function closeSearchOverlay() {
+        document.getElementById('searchOverlay').classList.remove('open');
+        document.body.classList.remove('modal-open');
+      }
+
+      function renderRecentSearches() {
+        const wrap = document.getElementById('recentSearchesChips');
+        wrap.innerHTML = state.searchHistory
+          .slice(0, 8)
+          .map((q) => `<button type="button" class="recent-chip" data-recent-q="${q}">${q}</button>`)
+          .join('');
+
+        wrap.querySelectorAll('.recent-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const q = chip.getAttribute('data-recent-q');
+            document.getElementById('searchInput').value = q;
+            performSearch(q);
+          });
+        });
+      }
+
+      function recordSearchQuery(q) {
+        const clean = q.trim();
+        if (clean.length < 2) return;
+        state.searchHistory = [clean, ...state.searchHistory.filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(0, 10);
+        saveState(STORAGE_KEYS.SEARCH_HISTORY, state.searchHistory);
+        renderRecentSearches();
+      }
+
+      function performSearch(query) {
+        const q = String(query || '').trim().toLowerCase();
+        const grid = document.getElementById('searchResultsGrid');
+        const summary = document.getElementById('searchResultSummary');
+        grid.innerHTML = '';
+
+        if (!q) {
+          const suggestions = CATALOG.filter((c) => c.trending).slice(0, 12);
+          summary.textContent = `Tavsiya etilgan qidiruvlar (${suggestions.length} ta):`;
+          suggestions.forEach((item) => grid.appendChild(createMovieCardElement(item)));
+          return;
+        }
+
+        const matches = CATALOG.filter((item) => {
+          const inTitle = item.title.toLowerCase().includes(q);
+          const inOrig = item.originalTitle.toLowerCase().includes(q);
+          const inGenre = item.genre.toLowerCase().includes(q) || item.genres.some((g) => g.toLowerCase().includes(q));
+          const inDirector = item.director.toLowerCase().includes(q);
+          const inCast = item.cast.some((actor) => actor.toLowerCase().includes(q));
+          const inYear = String(item.year).includes(q);
+          return inTitle || inOrig || inGenre || inDirector || inCast || inYear;
+        });
+
+        summary.textContent = `"${query}" bo'yicha ${matches.length} ta natija topildi`;
+
+        if (!matches.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;color:var(--text-secondary);">Hech narsa topilmadi. Boshqa nom, aktyor, rejissyor yoki yil bilan urinib ko'ring.</div>`;
+          return;
+        }
+
+        matches.forEach((item) => grid.appendChild(createMovieCardElement(item)));
+      }
+
+      /* ========================================================================
+         MOVIE & TV SERIES DETAILS MODAL
+         ======================================================================== */
+      function openDetailsModal(itemId) {
+        const item = CATALOG.find((c) => c.id === itemId);
+        if (!item) return;
+
+        const isFav = state.favorites.includes(item.id);
+        const similar = CATALOG.filter((c) => c.id !== item.id && (c.genre === item.genre || c.type === item.type)).slice(0, 6);
+
+        let seriesHtml = '';
+        if (item.type === 'series' && Array.isArray(item.seasonList) && item.seasonList.length) {
+          const seasonOptions = item.seasonList
+            .map((s) => `<option value="${s.seasonNumber}">${s.title} (${s.episodes.length} qism)</option>`)
+            .join('');
+
+          seriesHtml = `
+            <div class="series-box">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+                <div>
+                  <h3 style="font-size:1.05rem;font-weight:800;">Fasllar va qismlar (${item.seasons} fasl • ${item.episodesCount} qism)</h3>
+                  <p style="font-size:0.8rem;color:var(--text-secondary);">Faslni tanlang va istalgan qismni pleyerda ishga tushiring.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <select id="detailSeasonSelect" class="filter-select" style="width:auto;">${seasonOptions}</select>
+                  <button id="detailNextEpBtn" type="button" class="btn-ghost-sm">Keyingi qism ▶</button>
+                </div>
+              </div>
+              <div id="detailEpisodesList" class="episode-list"></div>
+            </div>
+          `;
+        }
+
+        const similarHtml = similar
+          .map(
+            (sim) => `
+            <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow:hidden;cursor:pointer;" data-open-sim="${sim.id}">
+              <img src="${sim.poster}" alt="${sim.title}" style="width:100%;aspect-ratio:2/3;object-fit:cover;" loading="lazy" />
+              <div style="padding:8px;">
+                <div style="font-size:0.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sim.title}</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">${sim.year} • ★ ${sim.rating.toFixed(1)}</div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        document.getElementById('detailsContent').innerHTML = `
+          <div class="details-hero">
+            <img src="${item.backdrop}" alt="${item.title} kadr" />
+            <div class="details-hero-gradient"></div>
+            <div style="position:relative;z-index:2;">
+              <div class="hero-badges">
+                <span class="pill-badge accent">${getTypeLabel(item.type)}</span>
+                <span class="pill-badge rating">Namuna reyting: IMDb ${item.rating.toFixed(1)}</span>
+                <span class="pill-badge">${item.ageRating}</span>
+              </div>
+              <h2 id="detailsTitle" style="font-size:clamp(1.5rem,3vw,2.4rem);font-weight:900;">${item.title}</h2>
+              <div style="font-size:0.88rem;color:var(--text-secondary);">${item.originalTitle} • ${item.year} • ${item.duration}</div>
+            </div>
+          </div>
+
+          <div class="details-body">
+            <div class="details-top-flex">
+              <img src="${item.poster}" alt="${item.title} poster" class="details-poster" />
+              <div>
+                <p style="font-size:0.95rem;color:#E2E2E2;line-height:1.65;margin-bottom:16px;">${item.description}</p>
+                <div class="hero-actions">
+                  <button id="detailPlayBtn" type="button" class="btn-primary">▶ Tomosha qilish</button>
+                  <button id="detailTrailerBtn" type="button" class="btn-secondary">🎬 Treyler / Preview</button>
+                  <button id="detailFavBtn" type="button" class="btn-secondary ${isFav ? 'saved' : ''}">${isFav ? "✓ Ro'yxatda bor" : "＋ Mening ro'yxatim"}</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="details-info-grid">
+              <div><span class="info-label">Janr</span><span class="info-value">${item.genres.join(', ')}</span></div>
+              <div><span class="info-label">Davlat</span><span class="info-value">${item.country}</span></div>
+              <div><span class="info-label">Til</span><span class="info-value">${item.language}</span></div>
+              <div><span class="info-label">Rejissyor</span><span class="info-value">${item.director}</span></div>
+              <div style="grid-column:1/-1;"><span class="info-label">Rollarda</span><span class="info-value">${item.cast.join(', ')}</span></div>
+            </div>
+
+            ${seriesHtml}
+
+            <div style="margin-top:24px;">
+              <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:12px;">O'xshash kontent</h3>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;">${similarHtml}</div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('detailPlayBtn').onclick = () => {
+          closeDetailsModal();
+          openVideoPlayer(item.id, 1, 1);
+        };
+        document.getElementById('detailTrailerBtn').onclick = () => {
+          closeDetailsModal();
+          openVideoPlayer(item.id, 1, 1, 0, true);
+        };
+        document.getElementById('detailFavBtn').onclick = () => {
+          toggleFavorite(item.id);
+          openDetailsModal(item.id);
+        };
+
+        if (item.type === 'series' && item.seasonList) {
+          const seasonSelect = document.getElementById('detailSeasonSelect');
+          const renderEpisodesForSeason = (sNum) => {
+            const seasonObj = item.seasonList.find((s) => s.seasonNumber === Number(sNum)) || item.seasonList[0];
+            const listEl = document.getElementById('detailEpisodesList');
+            listEl.innerHTML = seasonObj.episodes
+              .map(
+                (ep) => `
+                <div class="episode-row">
+                  <img src="${ep.thumbnail}" alt="${ep.title}" class="episode-thumb" loading="lazy" />
+                  <div>
+                    <div style="font-weight:700;font-size:0.88rem;">${ep.title}</div>
+                    <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">${ep.description}</div>
+                    <div style="font-size:0.74rem;color:var(--text-muted);margin-top:4px;">Davomiyligi: ${ep.duration}</div>
+                  </div>
+                  <button type="button" class="btn-primary" style="padding:8px 14px;font-size:0.8rem;" data-play-ep="${ep.episodeNumber}">▶ Qism</button>
+                </div>
+              `
+              )
+              .join('');
+
+            listEl.querySelectorAll('[data-play-ep]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const epNum = Number(btn.getAttribute('data-play-ep'));
+                closeDetailsModal();
+                openVideoPlayer(item.id, seasonObj.seasonNumber, epNum);
+              });
+            });
+          };
+
+          renderEpisodesForSeason(1);
+          seasonSelect.addEventListener('change', () => renderEpisodesForSeason(seasonSelect.value));
+          document.getElementById('detailNextEpBtn').addEventListener('click', () => {
+            const curSeason = Number(seasonSelect.value);
+            closeDetailsModal();
+            openVideoPlayer(item.id, curSeason, 2);
+          });
+        }
+
+        document.querySelectorAll('[data-open-sim]').forEach((el) => {
+          el.addEventListener('click', () => openDetailsModal(el.getAttribute('data-open-sim')));
+        });
+
+        document.getElementById('detailsModalBackdrop').classList.add('open');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeDetailsModal() {
+        document.getElementById('detailsModalBackdrop').classList.remove('open');
+        document.body.classList.remove('modal-open');
+      }
+
+      /* ========================================================================
+         HTML5 VIDEO PLAYER INTERFACE
+         ======================================================================== */
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function openVideoPlayer(itemId, season = 1, episode = 1, resumeSec = 0, isTrailer = false) {
+        const item = CATALOG.find((c) => c.id === itemId);
+        if (!item) return;
+
+        state.player = {
+          itemId: item.id,
+          season,
+          episode,
+          subtitlesOn: state.player.subtitlesOn
+        };
+
+        const video = document.getElementById('html5VideoPlayer');
+        const epTag = item.type === 'series' ? ` • ${season}-fasl, ${episode}-qism` : '';
+        const modeTag = isTrailer ? ' (Treyler / Preview)' : ' (Namoyish oqimi)';
+        document.getElementById('playerTitleText').textContent = `${item.title}${epTag}${modeTag}`;
+
+        const prevBtn = document.getElementById('playerPrevEpBtn');
+        const nextBtn = document.getElementById('playerNextEpBtn');
+        if (item.type === 'series') {
+          prevBtn.style.display = 'inline-flex';
+          nextBtn.style.display = 'inline-flex';
+        } else {
+          prevBtn.style.display = 'none';
+          nextBtn.style.display = 'none';
+        }
+
+        video.src = item.trailerUrl;
+        video.currentTime = resumeSec > 0 ? resumeSec : 0;
+        video.play().catch(() => {});
+
+        document.getElementById('playerModalBackdrop').classList.add('open');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeVideoPlayer() {
+        const video = document.getElementById('html5VideoPlayer');
+        video.pause();
+        document.getElementById('playerModalBackdrop').classList.remove('open');
+        document.body.classList.remove('modal-open');
+        renderContinueWatching();
+        updateDropdownCounts();
+      }
+
+      function bindVideoPlayerEvents() {
+        const video = document.getElementById('html5VideoPlayer');
+        const seekSlider = document.getElementById('playerSeekSlider');
+        const curTimeEl = document.getElementById('playerCurrentTime');
+        const durTimeEl = document.getElementById('playerDurationTime');
+        const playPauseBtn = document.getElementById('playerPlayPauseBtn');
+        const muteBtn = document.getElementById('playerMuteBtn');
+        const volSlider = document.getElementById('playerVolumeSlider');
+        const speedSelect = document.getElementById('playerSpeedSelect');
+        const subBtn = document.getElementById('playerSubtitlesBtn');
+        const subOverlay = document.getElementById('subtitleOverlay');
+        const pipBtn = document.getElementById('playerPipBtn');
+        const fsBtn = document.getElementById('playerFullscreenBtn');
+
+        const togglePlay = () => {
+          if (video.paused) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        };
+
+        playPauseBtn.addEventListener('click', togglePlay);
+        video.addEventListener('click', togglePlay);
+
+        video.addEventListener('play', () => {
+          playPauseBtn.innerHTML = '❚❚ <span id="playPauseLabel">Pauza</span>';
+        });
+        video.addEventListener('pause', () => {
+          playPauseBtn.innerHTML = '▶ <span id="playPauseLabel">Ijro</span>';
+        });
+
+        video.addEventListener('timeupdate', () => {
+          const cur = video.currentTime || 0;
+          const dur = video.duration || 0;
+          curTimeEl.textContent = formatTime(cur);
+          durTimeEl.textContent = formatTime(dur);
+          if (dur > 0) {
+            seekSlider.value = String((cur / dur) * 100);
+          }
+
+          if (state.player.itemId && cur > 1) {
+            state.history[state.player.itemId] = {
+              itemId: state.player.itemId,
+              season: state.player.season,
+              episode: state.player.episode,
+              currentSec: Math.floor(cur),
+              durationSec: Math.floor(dur || 120),
+              updatedAt: Date.now()
+            };
+            saveState(STORAGE_KEYS.HISTORY, state.history);
+          }
+
+          if (state.player.subtitlesOn && !video.paused) {
+            subOverlay.style.display = 'block';
+            const cues = [
+              "KINOXON — O'zbekcha subtitr namoyishi (Demo)",
+              "Har bir sahna — yangi kashfiyot va keskin syujet",
+              "KINOXON platformasida tomosha qilayotganingiz uchun rahmat"
+            ];
+            subOverlay.textContent = cues[Math.floor(cur / 5) % cues.length];
+          } else {
+            subOverlay.style.display = 'none';
+          }
+        });
+
+        seekSlider.addEventListener('input', () => {
+          if (video.duration) {
+            video.currentTime = (Number(seekSlider.value) / 100) * video.duration;
+          }
+        });
+
+        muteBtn.addEventListener('click', () => {
+          video.muted = !video.muted;
+          muteBtn.textContent = video.muted ? '🔇' : '🔊';
+        });
+
+        volSlider.addEventListener('input', () => {
+          video.volume = Number(volSlider.value);
+          video.muted = video.volume === 0;
+          muteBtn.textContent = video.muted ? '🔇' : '🔊';
+        });
+
+        speedSelect.addEventListener('change', () => {
+          video.playbackRate = Number(speedSelect.value);
+        });
+
+        subBtn.addEventListener('click', () => {
+          state.player.subtitlesOn = !state.player.subtitlesOn;
+          subBtn.classList.toggle('active', state.player.subtitlesOn);
+          if (!state.player.subtitlesOn) subOverlay.style.display = 'none';
+        });
+        subBtn.classList.toggle('active', state.player.subtitlesOn);
+
+        pipBtn.addEventListener('click', async () => {
+          try {
+            if (document.pictureInPictureElement) {
+              await document.exitPictureInPicture();
+            } else if (document.pictureInPictureEnabled && video.requestPictureInPicture) {
+              await video.requestPictureInPicture();
+            } else {
+              showToast("Picture-in-Picture ushbu brauzerda qo'llab-quvvatlanmaydi.");
+            }
+          } catch (err) {
+            showToast("PiP rejimini ishga tushirib bo'lmadi.");
+          }
+        });
+
+        fsBtn.addEventListener('click', () => {
+          const stage = document.getElementById('playerStage');
+          if (!document.fullscreenElement) {
+            stage.requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+        });
+
+        document.getElementById('playerPrevEpBtn').addEventListener('click', () => {
+          const nextEp = Math.max(1, state.player.episode - 1);
+          openVideoPlayer(state.player.itemId, state.player.season, nextEp);
+        });
+
+        document.getElementById('playerNextEpBtn').addEventListener('click', () => {
+          openVideoPlayer(state.player.itemId, state.player.season, state.player.episode + 1);
+        });
+
+        document.addEventListener('keydown', (e) => {
+          const playerOpen = document.getElementById('playerModalBackdrop').classList.contains('open');
+          if (e.key === 'Escape') {
+            closeSearchOverlay();
+            closeDetailsModal();
+            closeVideoPlayer();
+            closeInfoModal();
+            document.getElementById('profileDropdown').classList.remove('open');
+          }
+          if (!playerOpen || ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+          if (e.code === 'Space') {
+            e.preventDefault();
+            togglePlay();
+          } else if (e.key.toLowerCase() === 'm') {
+            video.muted = !video.muted;
+            muteBtn.textContent = video.muted ? '🔇' : '🔊';
+          } else if (e.key.toLowerCase() === 'f') {
+            document.getElementById('playerStage').requestFullscreen?.().catch(() => {});
+          } else if (e.key === 'ArrowRight') {
+            video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+          } else if (e.key === 'ArrowLeft') {
+            video.currentTime = Math.max(0, video.currentTime - 10);
+          }
+        });
+      }
+
+      /* ========================================================================
+         DEMO PROFILES, SUBSCRIPTION PLANS, NOTIFICATIONS & FOOTER MODALS
+         ======================================================================== */
+      function renderProfilesSection() {
+        const active = getActiveProfile();
+        document.getElementById('headerAvatar').textContent = active.avatarText || active.name.charAt(0).toUpperCase();
+        document.getElementById('headerAvatar').style.background = active.color || '#E50914';
+        document.getElementById('headerProfileName').textContent = active.name;
+        document.getElementById('dropdownActiveName').textContent = active.name;
+        document.getElementById('dropdownActivePlan').textContent = `Reja: ${state.plan.toUpperCase()} (Demo)`;
+
+        const ddList = document.getElementById('dropdownProfileList');
+        ddList.innerHTML = state.profiles
+          .map(
+            (p) => `
+            <button type="button" class="profile-mini-item ${p.id === active.id ? 'active' : ''}" data-switch-profile="${p.id}">
+              <span>● ${p.name}</span>
+              <span style="font-size:0.7rem;opacity:0.75;">Demo</span>
+            </button>
+          `
+          )
+          .join('');
+
+        ddList.querySelectorAll('[data-switch-profile]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeProfileId = btn.getAttribute('data-switch-profile');
+            saveState(STORAGE_KEYS.ACTIVE_PROFILE_ID, state.activeProfileId);
+            renderProfilesSection();
+            showToast(`"${getActiveProfile().name}" demo profiliga o'tildi.`);
+          });
+        });
+
+        const grid = document.getElementById('profilesGrid');
+        grid.innerHTML = state.profiles
+          .map(
+            (p) => `
+            <div class="profile-card ${p.id === active.id ? 'active-profile' : ''}">
+              <div class="avatar-circle" style="width:56px;height:56px;font-size:1.3rem;background:${p.color};">${p.avatarText}</div>
+              <div style="font-weight:800;font-size:1rem;">${p.name}</div>
+              <span class="dropdown-demo-tag">Mahalliy Demo Profil</span>
+              <div style="display:flex;gap:8px;margin-top:6px;">
+                <button type="button" class="btn-ghost-sm" data-select-p="${p.id}">${p.id === active.id ? 'Faol profil' : 'Tanlash'}</button>
+                <button type="button" class="btn-ghost-sm" data-rename-p="${p.id}">✎</button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        grid.querySelectorAll('[data-select-p]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeProfileId = btn.getAttribute('data-select-p');
+            saveState(STORAGE_KEYS.ACTIVE_PROFILE_ID, state.activeProfileId);
+            renderProfilesSection();
+            showToast(`"${getActiveProfile().name}" profili tanlandi.`);
+          });
+        });
+
+        grid.querySelectorAll('[data-rename-p]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-rename-p');
+            const target = state.profiles.find((x) => x.id === pid);
+            if (!target) return;
+            openInfoModal(
+              'Demo profilni tahrirlash',
+              `
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <label style="font-size:0.84rem;color:var(--text-primary);">Yangi profil nomi:</label>
+                <input id="editProfileInput" type="text" value="${target.name}" class="filter-select" />
+                <button id="saveProfileNameBtn" type="button" class="btn-primary">Saqlash (Demo)</button>
+              </div>
+            `
+            );
+            document.getElementById('saveProfileNameBtn').onclick = () => {
+              const val = document.getElementById('editProfileInput').value.trim();
+              if (val) {
+                target.name = val;
+                target.avatarText = val.charAt(0).toUpperCase();
+                saveState(STORAGE_KEYS.PROFILES, state.profiles);
+                renderProfilesSection();
+                closeInfoModal();
+                showToast(`Profil nomi "${val}" ga yangilandi.`);
+              }
+            };
+          });
+        });
+      }
+
+      function renderPlansSection() {
+        const grid = document.getElementById('plansGrid');
+        grid.innerHTML = SUBSCRIPTION_PLANS.map((plan) => {
+          const isCurrent = state.plan === plan.id;
+          return `
+            <div class="plan-card ${plan.popular ? 'popular' : ''}">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <h3 style="font-size:1.08rem;font-weight:800;">${plan.name}</h3>
+                  ${plan.popular ? '<span class="pill-badge accent">Mashhur</span>' : ''}
+                </div>
+                <div class="plan-price">${plan.price}</div>
+                <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:12px;">${plan.quality} • ${plan.devices}</div>
+                <ul class="plan-features">${plan.features.map((f) => `<li>${f}</li>`).join('')}</ul>
+              </div>
+              <button type="button" class="${isCurrent ? 'btn-secondary saved' : 'btn-primary'}" style="width:100%;" data-choose-plan="${plan.id}">
+                ${isCurrent ? '✓ Tanlangan (Demo)' : 'Rejani tanlash (Demo)'}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-choose-plan]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-choose-plan');
+            state.plan = pid;
+            localStorage.setItem(STORAGE_KEYS.PLAN, pid);
+            renderPlansSection();
+            renderProfilesSection();
+            showToast(`"${pid.toUpperCase()}" namoyish rejasi faollashtirildi (to'lov olinmaydi).`);
+          });
+        });
+      }
+
+      function openInfoModal(title, htmlBody) {
+        document.getElementById('infoModalTitle').textContent = title;
+        document.getElementById('infoModalBody').innerHTML = htmlBody;
+        document.getElementById('infoModalBackdrop').classList.add('open');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeInfoModal() {
+        document.getElementById('infoModalBackdrop').classList.remove('open');
+        document.body.classList.remove('modal-open');
+      }
+
+      function openNotificationsModal() {
+        document.getElementById('notifBadge').style.display = 'none';
+        const html = NOTIFICATIONS_LIST.map(
+          (n) => `
+          <div class="notif-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span class="notif-tag">${n.tag}</span>
+              <span style="font-size:0.74rem;color:var(--text-muted);">${n.time}</span>
+            </div>
+            <div style="color:var(--text-primary);font-size:0.86rem;">${n.text}</div>
+          </div>
+        `
+        ).join('');
+        openInfoModal('Bildirishnomalar', html);
+      }
+
+      function handleFooterModal(key) {
+        const infoMap = {
+          about: ['Biz haqimizda', "KINOXON — kinematografiya va seriallar olamini qulay va estetik interfeysda taqdim etuvchi zamonaviy frontend striming loyihasi."],
+          help: ['Yordam markazi', "Qidiruv, filtrlar, Mening ro'yxatim, ko'rish tarixi va video pleyer tugmalaridan foydalanish bo'yicha barcha funksiyalar brauzeringizda ishlaydi."],
+          faq: ['Ko‘p beriladigan savollar (FAQ)', "1) Reytinglar namuna sifatida keltirilganmi? Ha, barcha reytinglar namoyish maqsadida berilgan. 2) Ma'lumotlar qayerga saqlanadi? Brauzer localStorage xotirasiga."],
+          contact: ['Aloqa', "Taklif va hamkorlik uchun: support@kinoxon-demo.example.uz"],
+          privacy: ['Maxfiylik siyosati', "KINOXON foydalanuvchi sozlamalari, sevimlilar ro'yxati va ko'rish tarixini faqat lokal brauzer xotirasida (localStorage) saqlaydi."],
+          terms: ['Foydalanish shartlari', "Ushbu platforma namoyish va taqdimot maqsadida yaratilgan bo'lib, obuna rejalari va profillar demo rejimida ishlaydi."]
+        };
+        const [title, text] = infoMap[key] || ['Ma’lumot', 'KINOXON platformasi.'];
+        openInfoModal(title, `<p>${text}</p>`);
+      }
+
+      /* ========================================================================
+         INITIALIZATION & EVENT BINDINGS
+         ======================================================================== */
+      function initApp() {
+        document.getElementById('totalCatalogBadge').textContent = `${CATALOG.length} ta kontent`;
+
+        renderNavigation();
+        populateFilterOptions();
+        renderHeroSlide(0);
+        restartHeroAutoplay();
+        renderContinueWatching();
+        renderHomepageCarousels();
+        renderMyListSection();
+        renderProfilesSection();
+        renderPlansSection();
+        updateDropdownCounts();
+        bindVideoPlayerEvents();
+
+        // Header & Mobile Menu
+        window.addEventListener('scroll', () => {
+          document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 24);
+        }, { passive: true });
+
+        document.getElementById('hamburgerBtn').addEventListener('click', openMobileDrawer);
+        document.getElementById('closeMobileDrawerBtn').addEventListener('click', closeMobileDrawer);
+        document.getElementById('mobileDrawerBackdrop').addEventListener('click', closeMobileDrawer);
+
+        // Hero Prev / Next
+        document.getElementById('heroPrevBtn').addEventListener('click', () => {
+          renderHeroSlide(state.heroIndex - 1);
+          restartHeroAutoplay();
+        });
+        document.getElementById('heroNextBtn').addEventListener('click', () => {
+          renderHeroSlide(state.heroIndex + 1);
+          restartHeroAutoplay();
+        });
+
+        // Filters & Sort
+        const filterMap = [
+          ['filterType', 'type'],
+          ['filterGenre', 'genre'],
+          ['filterYear', 'year'],
+          ['filterRating', 'rating'],
+          ['filterCountry', 'country'],
+          ['filterLanguage', 'language'],
+          ['filterAge', 'age'],
+          ['filterDuration', 'duration'],
+          ['sortSelect', 'sort']
+        ];
+        filterMap.forEach(([elId, prop]) => {
+          document.getElementById(elId).addEventListener('change', (e) => {
+            state.filters[prop] = e.target.value;
+            renderFilteredResults();
+          });
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.filters = {
+            type: 'all',
+            genre: 'all',
+            year: 'all',
+            rating: 'all',
+            country: 'all',
+            language: 'all',
+            age: 'all',
+            duration: 'all',
+            sort: 'popular'
+          };
+          syncFilterInputs();
+          renderFilteredResults();
+          showToast('Filtrlar tozalandi.');
+        });
+
+        // Search Overlay
+        document.getElementById('openSearchBtn').addEventListener('click', openSearchOverlay);
+        document.getElementById('closeSearchBtn').addEventListener('click', closeSearchOverlay);
+        document.getElementById('searchInput').addEventListener('input', (e) => performSearch(e.target.value));
+        document.getElementById('searchInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') recordSearchQuery(e.target.value);
+        });
+        document.getElementById('clearSearchBtn').addEventListener('click', () => {
+          document.getElementById('searchInput').value = '';
+          performSearch('');
+        });
+        document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+          state.searchHistory = [];
+          saveState(STORAGE_KEYS.SEARCH_HISTORY, state.searchHistory);
+          renderRecentSearches();
+          showToast("Qidiruv tarixi o'chirildi.");
+        });
+
+        // Notifications & Profile Dropdown
+        document.getElementById('openNotifBtn').addEventListener('click', openNotificationsModal);
+
+        const profileBtn = document.getElementById('profileTriggerBtn');
+        const profileDd = document.getElementById('profileDropdown');
+        profileBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = profileDd.classList.toggle('open');
+          profileBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.profile-wrap')) {
+            profileDd.classList.remove('open');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.querySelectorAll('.lang-pill').forEach((pill) => {
+          pill.addEventListener('click', () => applyLanguage(pill.getAttribute('data-lang')));
+        });
+
+        document.getElementById('ddEditProfileBtn').addEventListener('click', () => {
+          profileDd.classList.remove('open');
+          document.getElementById('profilesSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('ddMyListBtn').addEventListener('click', () => {
+          profileDd.classList.remove('open');
+          document.getElementById('myListSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('ddHistoryBtn').addEventListener('click', () => {
+          profileDd.classList.remove('open');
+          const cw = document.getElementById('continueWatchingSection');
+          if (cw.style.display !== 'none') cw.scrollIntoView({ behavior: 'smooth' });
+          else showToast("Hozircha ko'rish tarixi bo'sh.");
+        });
+        document.getElementById('ddPlansBtn').addEventListener('click', () => {
+          profileDd.classList.remove('open');
+          document.getElementById('plansSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('ddLogoutBtn').addEventListener('click', () => {
+          profileDd.classList.remove('open');
+          showToast("Demo rejimidan chiqildi (haqiqiy akkaunt tizimi ishlatilmaydi).");
+        });
+
+        document.getElementById('addDemoProfileBtn').addEventListener('click', () => {
+          const idx = state.profiles.length + 1;
+          const colors = ['#E50914', '#8338EC', '#FB5607', '#06D6A0', '#3A86FF'];
+          const newProfile = {
+            id: `p-${Date.now()}`,
+            name: `Tomoshabin ${idx}`,
+            avatarText: 'T',
+            color: colors[idx % colors.length],
+            isKids: false
+          };
+          state.profiles.push(newProfile);
+          state.activeProfileId = newProfile.id;
+          saveState(STORAGE_KEYS.PROFILES, state.profiles);
+          saveState(STORAGE_KEYS.ACTIVE_PROFILE_ID, state.activeProfileId);
+          renderProfilesSection();
+          showToast(`"${newProfile.name}" demo profili yaratildi.`);
+        });
+
+        document.getElementById('clearMyListBtn').addEventListener('click', () => {
+          state.favorites = [];
+          saveState(STORAGE_KEYS.FAVORITES, state.favorites);
+          renderMyListSection();
+          updateDropdownCounts();
+          renderHeroSlide(state.heroIndex);
+          showToast("Mening ro'yxatingiz tozalandi.");
+        });
+
+        // Modal Close Buttons & Backdrop Clicks
+        document.getElementById('closeDetailsBtn').addEventListener('click', closeDetailsModal);
+        document.getElementById('detailsModalBackdrop').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeDetailsModal();
+        });
+
+        document.getElementById('closePlayerBtn').addEventListener('click', closeVideoPlayer);
+        document.getElementById('playerModalBackdrop').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeVideoPlayer();
+        });
+
+        document.getElementById('closeInfoModalBtn').addEventListener('click', closeInfoModal);
+        document.getElementById('infoModalBackdrop').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeInfoModal();
+        });
+
+        // Footer Links
+        document.querySelectorAll('[data-footer-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => handleFooterModal(btn.getAttribute('data-footer-modal')));
+        });
+        document.querySelectorAll('[data-social]').forEach((btn) => {
+          btn.addEventListener('click', () => showToast(`${btn.getAttribute('data-social')} sahifasiga o'tish namoyishi.`));
+        });
+
+        applyLanguage(state.lang);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
